@@ -2,54 +2,67 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Agradecimientos.">
+  <meta name="theme-color" content="#04070c">
   <title>Te amo 3 millones</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="static/style.css">
 </head>
 <body>
-  <div class="navbar">
-    <div class="nav-left">
-      <a href="#" class="nav-link" onclick="goTo('partners.html'); return false;">Compañeros</a>
-      <a href="#" class="nav-link" onclick="goTo('topography.html'); return false;">Topografía</a>
-      <a href="#" class="nav-link" onclick="goTo('presentation.html'); return false;">Presentación</a>
+  <header class="navbar glass">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div class="nav-title" id="fotogramesa-title">
+        FOTOGRAMESA <a href="#" class="mk" onclick="goTo('thanks.html'); return false;" title="Yo soy Iron Man">MK II</a>
+      </div>
     </div>
 
-    <div class="nav-center">
-      <h1 class="nav-title" id="fotogramesa-title">
-        FOTOGRAMESA
-        <a href="#" class="mk" onclick="goTo('thanks.html'); return false;" title="Yo soy Iron Man">MK II</a>
-      </h1>
+    <nav class="nav-links" aria-label="Secciones">
+      <a href="index.html" class="nav-link" onclick="goTo('index.html'); return false;">Plan de vuelo</a>
+      <a href="instructions.html" class="nav-link" onclick="goTo('instructions.html'); return false;">Instrucciones</a>
+      <a href="presentation.html" class="nav-link" onclick="goTo('presentation.html'); return false;">Presentación</a>
+      <a href="topography.html" class="nav-link" onclick="goTo('topography.html'); return false;">Topografía</a>
+      <a href="partners.html" class="nav-link" onclick="goTo('partners.html'); return false;">Compañeros</a>
+    </nav>
+
+    <div class="nav-meta" aria-hidden="true">
+      <span class="live-dot"></span>
+      <span>SIM</span>
+      <span id="hud-clock">--:--:--</span>
     </div>
+  </header>
 
-    <div class="nav-right">
-      <a href="#" class="nav-link" onclick="goTo('index.html'); return false;" style="font-weight: bold;">Plan de vuelo</a>
-      <a href="#" class="nav-link" onclick="goTo('instructions.html'); return false;">Instrucciones</a>
-    </div>
-  </div>
+  <main class="page">
+    <article class="panel glass letter">
+      <span class="eyebrow">Agradecimientos</span>
+      <h1>Lo cierto es...</h1>
 
-  <div class="container">
-    <h1>Lo cierto es...</h1>
+      <div>
+      <p>Yo me pregunto: ¿es mejor ser temido o respetado? Y yo digo, ¿es mucho pedir ambos? Con esto en mente les presento con humildad lo último en innovaciones topográficas. Señoras y señores, colegas y todos los curiosos que vinieron a ver qué estaba haciendo alguien con demasiado talento, a su consideración, la <strong>Fotogramesa</strong>.</p>
 
-<div style="width: 95%; margin: 0 auto;">
-    <p>Yo me pregunto: ¿es mejor ser temido o respetado? Y yo digo, ¿es mucho pedir ambos? Con esto en mente les presento con humildad lo último en innovaciones topográficas. Señoras y señores, colegas y todos los curiosos que vinieron a ver qué estaba haciendo alguien con demasiado talento, a su consideración, la <strong>Fotogramesa</strong>.</p>
-    
-    <p>Intentaré ser franco: siempre supe que este proyecto sería un éxito, pero incluso un genio necesita de personas especiales de las cuáles tener inspiración, presumirles y seguir mejorando. A <strong>mis padres</strong> quiero darles un agradecimiento especial que no se queda corto. Gracias por enseñarme que la inteligencia y el carácter son herramientas tan poderosas como cualquier máquina que pueda construir. Gracias por darme los recursos, el respaldo y, sobre todo, la confianza para atreverme a imaginar lo imposible y llevarlo a la realidad. Cada logro que celebro hoy tiene un pedazo de ustedes en él: su visión, su insistencia en la excelencia y su habilidad para enseñarme a pensar en grande. Sin ustedes, probablemente seguiría soñando en silencio; con ustedes, puedo crear en voz alta y con estilo.</p>
-    
-    <p>A mis <strong>compañeros de topografía</strong>, gracias por sus opiniones y palabras de aliento constante, por las críticas, los debates y por siempre creer —aunque con justa razón— que soy el mejor. Ustedes fueron parte de este proceso, ajustando los detalles mientras yo hacía que todo encajara como magia. Gracias por soportar mis ocurrencias, mis experimentos arriesgados y mi constante necesidad de demostrar que siempre hay una forma más eficiente de hacer las cosas. Ustedes no solo creyeron en mí, también hicieron que mi trabajo brille más de lo que podría hacerlo solo, y eso merece reconocimiento.</p>
-    
-    <p>No voy a mentir: no fue fácil. Hubo días en que nada encajaba, noches en que el metal pesaba más que las ideas, y momentos en que la fe se me oxidaba entre planos y errores. No todos los problemas estaban en la mesa de trabajo; algunos estaban aquí —en la cabeza, en la paciencia, en las ganas de seguir. Pero rendirse nunca fue una opción. Porque cuando el mundo espera que falles, lo único aceptable es sorprenderlo. Y, bueno… no podía fallar. No yo.</p>
+      <p>Intentaré ser franco: siempre supe que este proyecto sería un éxito, pero incluso un genio necesita de personas especiales de las cuáles tener inspiración, presumirles y seguir mejorando. A <strong>mis padres</strong> quiero darles un agradecimiento especial que no se queda corto. Gracias por enseñarme que la inteligencia y el carácter son herramientas tan poderosas como cualquier máquina que pueda construir. Gracias por darme los recursos, el respaldo y, sobre todo, la confianza para atreverme a imaginar lo imposible y llevarlo a la realidad. Cada logro que celebro hoy tiene un pedazo de ustedes en él: su visión, su insistencia en la excelencia y su habilidad para enseñarme a pensar en grande. Sin ustedes, probablemente seguiría soñando en silencio; con ustedes, puedo crear en voz alta y con estilo.</p>
 
-    <p>Así, un día de 2025, mi viaje había llegado a su fin. Empiezas con algo puro, algo emocionante; después vienen los errores, los compromisos. Claro que hay gente que piensa que el progreso es peligroso, pero apuesto a que ninguno de esos ineptos ha tenido que vivir con el pecho lleno de expectativas. Y si debo dar esto por terminado, dejarlo por la paz o como sea, supongo que diré que mi armadura nunca fue una distracción o un pasatiempo: era un capullo, y ahora soy un hombre nuevo.</p>
-</div>
+      <p>A mis <strong>compañeros de topografía</strong>, gracias por sus opiniones y palabras de aliento constante, por las críticas, los debates y por siempre creer —aunque con justa razón— que soy el mejor. Ustedes fueron parte de este proceso, ajustando los detalles mientras yo hacía que todo encajara como magia. Gracias por soportar mis ocurrencias, mis experimentos arriesgados y mi constante necesidad de demostrar que siempre hay una forma más eficiente de hacer las cosas. Ustedes no solo creyeron en mí, también hicieron que mi trabajo brille más de lo que podría hacerlo solo, y eso merece reconocimiento.</p>
+
+      <p>No voy a mentir: no fue fácil. Hubo días en que nada encajaba, noches en que el metal pesaba más que las ideas, y momentos en que la fe se me oxidaba entre planos y errores. No todos los problemas estaban en la mesa de trabajo; algunos estaban aquí —en la cabeza, en la paciencia, en las ganas de seguir. Pero rendirse nunca fue una opción. Porque cuando el mundo espera que falles, lo único aceptable es sorprenderlo. Y, bueno… no podía fallar. No yo.</p>
+
+      <p>Así, un día de 2025, mi viaje había llegado a su fin. Empiezas con algo puro, algo emocionante; después vienen los errores, los compromisos. Claro que hay gente que piensa que el progreso es peligroso, pero apuesto a que ninguno de esos ineptos ha tenido que vivir con el pecho lleno de expectativas. Y si debo dar esto por terminado, dejarlo por la paz o como sea, supongo que diré que mi armadura nunca fue una distracción o un pasatiempo: era un capullo, y ahora soy un hombre nuevo.</p>
+      </div>
 
 
-<img  class="sign" src="static/images/Sign.png" alt="Mi Imagen">
-  </div>
+      <img  class="sign" src="static/images/Sign.png" alt="Mi Imagen">
 
-  <footer>
+    </article>
+  </main>
+
+  <footer class="site-footer">
     <p>Hecho por: <button class="darlenne" onclick="goTo('darlenne.html')">Darlenne Gardea</button> y Armando Chaparro</p>
+    <p class="footer-meta">Fotogramesa MK II · Simulador fotogramétrico</p>
   </footer>
 
   <script src="static/common.js"></script>
-
 </body>
 </html>

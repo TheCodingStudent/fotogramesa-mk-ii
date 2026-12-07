@@ -4,9 +4,8 @@ const framesPerRev = 60;
 const canvas = document.getElementById('flightCanvas');
 const ctx = canvas.getContext('2d');
 
-const rect = canvas.getBoundingClientRect();
-let width = canvas.width = rect.width;
-let height = canvas.height = rect.height;
+let width = 0;
+let height = 0;
 const img = document.getElementById('last-photo');
 let flightStartTime = 0;
 
@@ -44,18 +43,20 @@ let scaleY = 0;
 // === Parámetros de la cuadrícula ===
 const minorInterval = 5;
 const majorInterval = 20;
-const gridTextColor = 'rgba(255, 255, 255, 1)';
-const majorLines = 'rgba(255, 255, 255, 0.15)';
-const minorLines = 'rgba(255, 255, 255, 0.1)';
+const canvasFont = '"JetBrains Mono", ui-monospace, Consolas, monospace';
+const gridTextColor = 'rgba(182, 196, 210, 0.85)';
+const majorLines = 'rgba(94, 225, 255, 0.16)';
+const minorLines = 'rgba(94, 225, 255, 0.06)';
+const tableOutline = 'rgba(94, 225, 255, 0.45)';
 
 // === Colores del vuelo ===
-const pathColor = "rgba(255, 255, 255, 0.8)";
-const droneColor = "rgba(255, 255, 255, 1)";
-const flightAreaOutline = 'rgba(137, 203, 253, 0.5)';
-const flightAreaFill = 'rgba(137, 203, 253, 0.15)';
-const traveledColor = 'rgba(0, 255, 0, 1)';
-const photoOutline = 'rgba(0, 255, 0, 0.5)';
-const photoFill = 'rgba(0, 255, 0, 0.15)';
+const pathColor = 'rgba(232, 241, 248, 0.75)';
+const accentColor = 'rgba(94, 225, 255, 1)';
+const flightAreaOutline = 'rgba(94, 225, 255, 0.6)';
+const flightAreaFill = 'rgba(94, 225, 255, 0.07)';
+const traveledColor = 'rgba(79, 240, 166, 1)';
+const photoOutline = 'rgba(79, 240, 166, 0.6)';
+const photoFill = 'rgba(79, 240, 166, 0.1)';
 
 // === Sonidos y mensajes de voz ===
 const cameraSound = 'static/sounds/camera.mp3';
@@ -156,7 +157,7 @@ function path(points, color, width=1){
 }
 
 
-function text(x, y, string, color, offsetx=0, offsety=10, size=16, font='Orbitron', style='', width=1){
+function text(x, y, string, color, offsetx=0, offsety=10, size=11, font=canvasFont, style='', width=1){
   ctx.fillStyle = color;
   ctx.font = `${style} ${size}px ${font}`;
   ctx.textAlign = 'center';
@@ -215,6 +216,7 @@ function diamond(cx, cy, width, height, angle = 0) {
 
 
 function drawGrid() {
+  rectangle(0, 0, window.config.tableWidth, window.config.tableHeight, tableOutline, null, 1);
   text(0, 0, 'cm', gridTextColor, -paddingX.left/2, 20);
 
   for (let x = minorInterval; x <= window.config.tableWidth; x += minorInterval) line(x, 0, x, window.config.tableHeight, minorLines);
@@ -313,7 +315,16 @@ function drawDrone() {
     photoOutline, photoFill
   );
 
-  point(targetX, targetY, '#00ffff');
+  const [tx, ty] = cmToPx(targetX, targetY);
+  ctx.strokeStyle = accentColor;
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.arc(tx, ty, 6, 0, 2 * Math.PI);
+  ctx.moveTo(tx - 11, ty); ctx.lineTo(tx - 3, ty);
+  ctx.moveTo(tx + 3, ty); ctx.lineTo(tx + 11, ty);
+  ctx.moveTo(tx, ty - 11); ctx.lineTo(tx, ty - 3);
+  ctx.moveTo(tx, ty + 3); ctx.lineTo(tx, ty + 11);
+  ctx.stroke();
 
   const scale = 1.2;
 
@@ -334,8 +345,8 @@ function drawDrone() {
   ctx.save();
   ctx.translate(...cmToPx(currentX, currentY));
   ctx.lineWidth = 1;
-  ctx.fillStyle = 'rgba(127, 127, 127, 1)'
-  ctx.strokeStyle = 'rgba(127, 127, 127, 1)';
+  ctx.fillStyle = 'rgba(232, 241, 248, 0.35)';
+  ctx.strokeStyle = 'rgba(232, 241, 248, 0.35)';
   
   rotors.forEach(([dx, dy], i) => {
     ctx.beginPath();
@@ -343,8 +354,10 @@ function drawDrone() {
     ctx.stroke();
   });
 
-  ctx.fillStyle = 'rgba(255, 0, 0, 1)'
-  ctx.strokeStyle = 'rgba(255, 0, 0, 1)';
+  ctx.fillStyle = accentColor;
+  ctx.strokeStyle = accentColor;
+  ctx.shadowColor = accentColor;
+  ctx.shadowBlur = 14;
   ctx.beginPath();
   ctx.moveTo(rotors[0][0], rotors[0][1]);
   ctx.quadraticCurveTo(0, -curveRadius, rotors[1][0], rotors[1][1]);
@@ -354,16 +367,17 @@ function drawDrone() {
   ctx.closePath();
   ctx.fill();
 
-  ctx.fillStyle = 'rgba(255, 255, 255, 1)'
-  ctx.strokeStyle = 'rgba(255, 255, 255, 1)';
+  ctx.shadowBlur = 0;
+  ctx.fillStyle = 'rgba(238, 245, 251, 0.7)';
+  ctx.strokeStyle = 'rgba(238, 245, 251, 0.7)';
 
   diamond(rotors[0][0], rotors[0][1], length, length/3, angle);
   diamond(rotors[3][0], rotors[3][1], length, length/3, angle);
   diamond(rotors[1][0], rotors[1][1], length, length/3, angle);
   diamond(rotors[2][0], rotors[2][1], length, length/3, angle);
 
-  ctx.fillStyle = 'rgba(127, 127, 127, 1)'
-  ctx.strokeStyle = 'rgba(127, 127, 127, 1)';
+  ctx.fillStyle = 'rgba(232, 241, 248, 0.6)';
+  ctx.strokeStyle = 'rgba(232, 241, 248, 0.6)';
   
   rotors.forEach(([dx, dy], i) => {
     ctx.beginPath();
@@ -373,7 +387,7 @@ function drawDrone() {
   });
 
   ctx.restore();
-  text(currentX, currentY, 'REMY', '#ffffff', 0, 4, 8, 'Verdana', 'italic', 0.65);
+  text(currentX, currentY, 'REMY', '#04070c', 0, 4, 7, canvasFont, '600', 0.8);
 }
 
 
@@ -403,8 +417,10 @@ function updateIndicator(state, message){
   indicador.classList.remove('online');
   indicador.classList.remove('warning');
   indicador.classList.remove('default');
-  indicador.classList.add(state);
-  indicadorTexto.textContent = message;
+  // AL VOLVER AL ESTADO BASE DURANTE UN VUELO SE INDICA QUE SIGUE EN CURSO
+  const inFlight = state === 'default' && message === '' && window.flying;
+  indicador.classList.add(inFlight ? 'online' : state);
+  indicadorTexto.textContent = inFlight ? 'En vuelo' : message;
 
   const options = messages[message];
   if (options) {
@@ -611,16 +627,16 @@ function takePhoto(x, y) {
     // FOTO SIMULADA CON LA MISMA PROPORCION QUE EL SENSOR
     photo.width = 640;
     photo.height = Math.round(640 * window.config.imageHeight / window.config.imageWidth);
-    pctx.fillStyle = '#10151c';
+    pctx.fillStyle = '#070d16';
     pctx.fillRect(0, 0, photo.width, photo.height);
-    pctx.strokeStyle = 'rgba(137, 203, 253, 0.25)';
+    pctx.strokeStyle = 'rgba(94, 225, 255, 0.22)';
     for (let gx = 0; gx <= photo.width; gx += 40) { pctx.beginPath(); pctx.moveTo(gx, 0); pctx.lineTo(gx, photo.height); pctx.stroke(); }
     for (let gy = 0; gy <= photo.height; gy += 40) { pctx.beginPath(); pctx.moveTo(0, gy); pctx.lineTo(photo.width, gy); pctx.stroke(); }
     pctx.fillStyle = '#ffffff';
     pctx.textAlign = 'center';
-    pctx.font = 'bold 36px Orbitron, sans-serif';
+    pctx.font = `600 34px ${canvasFont}`;
     pctx.fillText(`FOTO ${String(photoCount).padStart(4, '0')}`, photo.width / 2, photo.height / 2 - 10);
-    pctx.font = '22px Orbitron, sans-serif';
+    pctx.font = `20px ${canvasFont}`;
     pctx.fillText(`X: ${x.toFixed(1)} cm   Y: ${y.toFixed(1)} cm`, photo.width / 2, photo.height / 2 + 30);
   }
 
@@ -750,8 +766,12 @@ function cancel() {
 
 function resizeCanvas() {
   const rect = canvas.getBoundingClientRect();
-  width = canvas.width = rect.width;
-  height = canvas.height = rect.height;
+  const dpr = window.devicePixelRatio || 1;
+  width = rect.width;
+  height = rect.height;
+  canvas.width = Math.round(width * dpr);
+  canvas.height = Math.round(height * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   innerWidth = width - (paddingX.left + paddingX.right);
   innerHeight = height - (paddingY.top + paddingY.bottom);
   scaleX = innerWidth / window.config.tableWidth;
@@ -762,8 +782,7 @@ function resizeCanvas() {
 // === Acciones al iniciar la pagina ===
 function main() {
   window.config = CONFIG;
-  scaleX = innerWidth / window.config.tableWidth;
-  scaleY = innerHeight / window.config.tableHeight;
+  resizeCanvas();
   currentTime = performance.now();
 
   if (Math.random() > 0.95) {
@@ -772,7 +791,9 @@ function main() {
     `;
   }
 
-  window.addEventListener('resize', resizeCanvas);
+  // EL CANVAS SE REDIMENSIONA CON SU CONTENEDOR (VENTANA, CAMBIO DE LAYOUT O CARGA DE FUENTES)
+  if ('ResizeObserver' in window) new ResizeObserver(resizeCanvas).observe(canvas);
+  else window.addEventListener('resize', resizeCanvas);
   drawMain();
 }
 

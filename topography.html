@@ -2,53 +2,68 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Carta a la topografía.">
+  <meta name="theme-color" content="#04070c">
   <title>Carta a la topografía</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="static/style.css">
 </head>
 <body>
-  <div class="navbar">
-    <div class="nav-left">
-      <a href="#" class="nav-link" onclick="goTo('partners.html'); return false;">Compañeros</a>
-      <a href="#" class="nav-link" onclick="goTo('topography.html'); return false;">Topografía</a>
-      <a href="#" class="nav-link" onclick="goTo('presentation.html'); return false;">Presentación</a>
+  <header class="navbar glass">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div class="nav-title" id="fotogramesa-title">
+        FOTOGRAMESA <a href="#" class="mk" onclick="goTo('thanks.html'); return false;" title="Yo soy Iron Man">MK II</a>
+      </div>
     </div>
 
-    <div class="nav-center">
-      <h1 class="nav-title" id="fotogramesa-title">
-        FOTOGRAMESA
-        <a href="#" class="mk" onclick="goTo('thanks.html'); return false;" title="Yo soy Iron Man">MK II</a>
-      </h1>
+    <nav class="nav-links" aria-label="Secciones">
+      <a href="index.html" class="nav-link" onclick="goTo('index.html'); return false;">Plan de vuelo</a>
+      <a href="instructions.html" class="nav-link" onclick="goTo('instructions.html'); return false;">Instrucciones</a>
+      <a href="presentation.html" class="nav-link" onclick="goTo('presentation.html'); return false;">Presentación</a>
+      <a href="topography.html" class="nav-link active" aria-current="page" onclick="goTo('topography.html'); return false;">Topografía</a>
+      <a href="partners.html" class="nav-link" onclick="goTo('partners.html'); return false;">Compañeros</a>
+    </nav>
+
+    <div class="nav-meta" aria-hidden="true">
+      <span class="live-dot"></span>
+      <span>SIM</span>
+      <span id="hud-clock">--:--:--</span>
     </div>
+  </header>
 
-    <div class="nav-right">
-      <a href="#" class="nav-link" onclick="goTo('index.html'); return false;" style="font-weight: bold;">Plan de vuelo</a>
-      <a href="#" class="nav-link" onclick="goTo('instructions.html'); return false;">Instrucciones</a>
-    </div>
-  </div>
+  <main class="page">
+    <article class="panel glass letter">
+      <span class="eyebrow">Carta</span>
+      <h1>Carta a la Topografía</h1>
 
-  <div class="container">
-    <div style="width: 80%; margin: 0 auto;">
-    <p>Querida Topografía,</p>
-    
-    <p>Desde tiempos inmemoriales, has sido la ciencia que nos permite comprender y representar la tierra que habitamos. A través de tus principios, logramos transformar lo intangible en mapas, planos y datos que guían nuestro camino y nuestras construcciones. Eres la disciplina que une la precisión con la creatividad, la matemática con el arte, y la observación con la visión del futuro.</p>
-    
-    <p>Gracias a ti, conocemos los relieves, calculamos distancias y ángulos con exactitud, y podemos planificar ciudades, obras y proyectos con seguridad. Nos enseñas a mirar el mundo no solo desde la superficie, sino desde la perspectiva de la exactitud y la claridad. Cada medición que realizamos, cada plano que dibujamos, es un homenaje a tu rigor y a tu importancia en la historia de la humanidad.</p>
-    
-    <p>Hoy quiero reconocer la belleza de tu ciencia: la manera en que transforma montañas, ríos y valles en información comprensible, la forma en que cada coordenada cuenta una historia y cada línea revela secretos del terreno. Sin ti, muchos de los logros de la ingeniería, la arquitectura y la exploración no serían posibles. Eres la guía invisible que conecta nuestra imaginación con la realidad.</p>
-    
-    <p>Además, nos enseñas la paciencia y la observación minuciosa. Cada estación total, cada nivelación y cada levantamiento topográfico nos recuerda que el mundo se revela lentamente a quienes saben mirar con cuidado y constancia. Nos invitas a detenernos, a medir, a comprender antes de actuar, y así nos formas no solo como técnicos, sino como pensadores responsables del entorno que habitamos.</p>
-    
-    <p>Y finalmente, Topografía, nos inspiras a soñar y a planificar con certeza. Gracias a tus enseñanzas, cada proyecto se convierte en una posibilidad concreta, cada diseño en un puente entre la imaginación y la realidad, y cada mapa en un relato de lo que somos capaces de construir sobre esta tierra. Tu ciencia es un faro de orden en la vastedad del mundo, y por ello te rendimos homenaje.</p>
-</div>
+      <div>
+      <p>Querida Topografía,</p>
 
-<img class="sign" src="static/images/Sign.png" alt="Mi Imagen">
-  </div>
+      <p>Desde tiempos inmemoriales, has sido la ciencia que nos permite comprender y representar la tierra que habitamos. A través de tus principios, logramos transformar lo intangible en mapas, planos y datos que guían nuestro camino y nuestras construcciones. Eres la disciplina que une la precisión con la creatividad, la matemática con el arte, y la observación con la visión del futuro.</p>
 
-  <footer>
+      <p>Gracias a ti, conocemos los relieves, calculamos distancias y ángulos con exactitud, y podemos planificar ciudades, obras y proyectos con seguridad. Nos enseñas a mirar el mundo no solo desde la superficie, sino desde la perspectiva de la exactitud y la claridad. Cada medición que realizamos, cada plano que dibujamos, es un homenaje a tu rigor y a tu importancia en la historia de la humanidad.</p>
+
+      <p>Hoy quiero reconocer la belleza de tu ciencia: la manera en que transforma montañas, ríos y valles en información comprensible, la forma en que cada coordenada cuenta una historia y cada línea revela secretos del terreno. Sin ti, muchos de los logros de la ingeniería, la arquitectura y la exploración no serían posibles. Eres la guía invisible que conecta nuestra imaginación con la realidad.</p>
+
+      <p>Además, nos enseñas la paciencia y la observación minuciosa. Cada estación total, cada nivelación y cada levantamiento topográfico nos recuerda que el mundo se revela lentamente a quienes saben mirar con cuidado y constancia. Nos invitas a detenernos, a medir, a comprender antes de actuar, y así nos formas no solo como técnicos, sino como pensadores responsables del entorno que habitamos.</p>
+
+      <p>Y finalmente, Topografía, nos inspiras a soñar y a planificar con certeza. Gracias a tus enseñanzas, cada proyecto se convierte en una posibilidad concreta, cada diseño en un puente entre la imaginación y la realidad, y cada mapa en un relato de lo que somos capaces de construir sobre esta tierra. Tu ciencia es un faro de orden en la vastedad del mundo, y por ello te rendimos homenaje.</p>
+      </div>
+
+      <img class="sign" src="static/images/Sign.png" alt="Mi Imagen">
+
+    </article>
+  </main>
+
+  <footer class="site-footer">
     <p>Hecho por: <button class="darlenne" onclick="goTo('darlenne.html')">Darlenne Gardea</button> y Armando Chaparro</p>
+    <p class="footer-meta">Fotogramesa MK II · Simulador fotogramétrico</p>
   </footer>
 
   <script src="static/common.js"></script>
-
 </body>
 </html>

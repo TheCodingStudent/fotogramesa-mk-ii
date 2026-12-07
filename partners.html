@@ -2,46 +2,66 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Agradecimientos al equipo de la Fotogramesa.">
+  <meta name="theme-color" content="#04070c">
   <title>Gracias, compañeros</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="static/style.css">
 </head>
 <body>
-  <div class="navbar">
-    <div class="nav-left">
-      <a href="#" class="nav-link" onclick="goTo('partners.html'); return false;">Compañeros</a>
-      <a href="#" class="nav-link" onclick="goTo('topography.html'); return false;">Topografía</a>
-      <a href="#" class="nav-link" onclick="goTo('presentation.html'); return false;">Presentación</a>
+  <header class="navbar glass">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div class="nav-title" id="fotogramesa-title">
+        FOTOGRAMESA <a href="#" class="mk" onclick="goTo('thanks.html'); return false;" title="Yo soy Iron Man">MK II</a>
+      </div>
     </div>
 
-    <div class="nav-center">
-      <h1 class="nav-title" id="fotogramesa-title">
-        FOTOGRAMESA
-        <a href="#" class="mk" onclick="goTo('thanks.html'); return false;" title="Yo soy Iron Man">MK II</a>
-      </h1>
+    <nav class="nav-links" aria-label="Secciones">
+      <a href="index.html" class="nav-link" onclick="goTo('index.html'); return false;">Plan de vuelo</a>
+      <a href="instructions.html" class="nav-link" onclick="goTo('instructions.html'); return false;">Instrucciones</a>
+      <a href="presentation.html" class="nav-link" onclick="goTo('presentation.html'); return false;">Presentación</a>
+      <a href="topography.html" class="nav-link" onclick="goTo('topography.html'); return false;">Topografía</a>
+      <a href="partners.html" class="nav-link active" aria-current="page" onclick="goTo('partners.html'); return false;">Compañeros</a>
+    </nav>
+
+    <div class="nav-meta" aria-hidden="true">
+      <span class="live-dot"></span>
+      <span>SIM</span>
+      <span id="hud-clock">--:--:--</span>
     </div>
+  </header>
 
-    <div class="nav-right">
-      <a href="#" class="nav-link" onclick="goTo('index.html'); return false;" style="font-weight: bold;">Plan de vuelo</a>
-      <a href="#" class="nav-link" onclick="goTo('instructions.html'); return false;">Instrucciones</a>
+  <main class="page">
+    <section class="page-head">
+      <span class="eyebrow">Equipo</span>
+      <h1 class="page-title">Gracias, compañeros</h1>
+    </section>
+
+    <div class="gallery">
+      <figure class="panel glass portrait hud" style="margin:0">
+        <img id="foto" src="static/images/Todos.jpg" alt="">
+      </figure>
+
+      <section class="panel glass bio">
+        <span class="eyebrow">Compañero</span>
+        <h2 class="nombre" id="nombre"></h2>
+        <p class="frase" id="frase"></p>
+        <p class="descripcion" id="descripcion"></p>
+
+        <div class="gallery-nav">
+          <button class="btn-preview" onclick="anterior()"><span>⟵ Anterior</span></button>
+          <button class="btn-preview" onclick="siguiente()"><span>Siguiente ⟶</span></button>
+          <span class="counter" id="contador"></span>
+        </div>
+      </section>
     </div>
-  </div>
+  </main>
 
-  <div class="container">
-    <div class="galeria">
-  <h1 class="nombre" id="nombre"></h1>
-  <p class="frase" id="frase"></p>
-  <div class="contenido">
-    <img id="foto" src="static/images/Todos.jpg">
-    <div class="descripcion" id="descripcion"></div>
-  </div>
-</div>
-
-<div class="btn-row">
-  <button class="btn-preview" onclick="anterior()">⟵ Anterior</button>
-  <button class="btn-preview" onclick="siguiente()">Siguiente ⟶</button>
-</div>
-
-<script>
+  <script>
   const fotos = [
       { nombre: "Topografía por siempre", frase: "Naturam Subiecit Aliis", src: "static/images/Todos.jpg", desc: '"El topógrafo es el poeta que describe matemáticamente lo que la superficie no puede decir por si misma."' },
       { nombre: "Rafa", frase: '"Del suelo se aprende a tocar el cielo porque caer enseña lo que el éxito olvida"', src: "static/images/Rafa.jpg", desc: "Gracias por ser ese compañero incansable que siempre está listo para dar el siguiente paso, sin importar cuán alto haya que elevar el ki. Tu energía, tu determinación y tu forma de enfrentar los retos me recuerdan a un verdadero guerrero Z: fuerte, leal y siempre dispuesto a ayudar a los demás a superar sus límites. Gracias por ser parte de esta aventura, por cada risa y cada momento compartido. Si esto fuera un entrenamiento en la Cámara del Tiempo, sin duda saldríamos ambos más fuertes. ¡Eres todo un Super Saiyajin!" },
@@ -49,21 +69,23 @@
       { nombre: "Diana", frase: "", src: "static/images/Diana.jpg", desc: "Gracias por brindarme una perspectiva madura de la vida y por siempre inspirarme a salir de mi zona de confort. Contigo, el café sabe más rico y el tiempo se pasa volando.\n\nAdmiro tu claridad para saber lo que quieres y la determinación con la que vas tras ello. Eres inteligente, independiente y fuerte, y detrás de esas grandes características me veo reflejado.\n\nEres, en muchos sentidos, todo lo que una persona debería ser: curiosa, profunda, sensible, capaz de ver el mundo con los ojos de quien no se conforma.\n\nGracias por ser ese pilar del amor y la fuerza." }
   ];
 
-
   let index = 0;
   const img = document.getElementById("foto");
   const desc = document.getElementById("descripcion");
   const nombre = document.getElementById("nombre");
   const frase = document.getElementById("frase");
+  const contador = document.getElementById("contador");
 
   function mostrarFoto(i) {
     img.style.opacity = 0;
     desc.style.opacity = 0;
     setTimeout(() => {
       img.src = fotos[i].src;
+      img.alt = fotos[i].nombre;
       desc.textContent = fotos[i].desc;
       nombre.textContent = fotos[i].nombre;
       frase.textContent = fotos[i].frase;
+      contador.textContent = `${String(i + 1).padStart(2, '0')} / ${String(fotos.length).padStart(2, '0')}`;
       img.style.opacity = 1;
       desc.style.opacity = 1;
     }, 250);
@@ -80,15 +102,13 @@
   }
 
   mostrarFoto(0);
+  </script>
 
-</script>
-  </div>
-
-  <footer>
+  <footer class="site-footer">
     <p>Hecho por: <button class="darlenne" onclick="goTo('darlenne.html')">Darlenne Gardea</button> y Armando Chaparro</p>
+    <p class="footer-meta">Fotogramesa MK II · Simulador fotogramétrico</p>
   </footer>
 
   <script src="static/common.js"></script>
-
 </body>
 </html>

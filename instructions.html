@@ -2,117 +2,125 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cómo planear y ejecutar un vuelo en la Fotogramesa.">
+  <meta name="theme-color" content="#04070c">
   <title>Instrucciones</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="static/style.css">
 </head>
 <body>
-  <div class="navbar">
-    <div class="nav-left">
-      <a href="#" class="nav-link" onclick="goTo('partners.html'); return false;">Compañeros</a>
-      <a href="#" class="nav-link" onclick="goTo('topography.html'); return false;">Topografía</a>
-      <a href="#" class="nav-link" onclick="goTo('presentation.html'); return false;">Presentación</a>
+  <header class="navbar glass">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div class="nav-title" id="fotogramesa-title">
+        FOTOGRAMESA <a href="#" class="mk" onclick="goTo('thanks.html'); return false;" title="Yo soy Iron Man">MK II</a>
+      </div>
     </div>
 
-    <div class="nav-center">
-      <h1 class="nav-title" id="fotogramesa-title">
-        FOTOGRAMESA
-        <a href="#" class="mk" onclick="goTo('thanks.html'); return false;" title="Yo soy Iron Man">MK II</a>
-      </h1>
+    <nav class="nav-links" aria-label="Secciones">
+      <a href="index.html" class="nav-link" onclick="goTo('index.html'); return false;">Plan de vuelo</a>
+      <a href="instructions.html" class="nav-link active" aria-current="page" onclick="goTo('instructions.html'); return false;">Instrucciones</a>
+      <a href="presentation.html" class="nav-link" onclick="goTo('presentation.html'); return false;">Presentación</a>
+      <a href="topography.html" class="nav-link" onclick="goTo('topography.html'); return false;">Topografía</a>
+      <a href="partners.html" class="nav-link" onclick="goTo('partners.html'); return false;">Compañeros</a>
+    </nav>
+
+    <div class="nav-meta" aria-hidden="true">
+      <span class="live-dot"></span>
+      <span>SIM</span>
+      <span id="hud-clock">--:--:--</span>
     </div>
+  </header>
 
-    <div class="nav-right">
-      <a href="#" class="nav-link" onclick="goTo('index.html'); return false;" style="font-weight: bold;">Plan de vuelo</a>
-      <a href="#" class="nav-link" onclick="goTo('instructions.html'); return false;">Instrucciones</a>
+  <main class="page">
+    <section class="page-head">
+      <span class="eyebrow">Guía de operación</span>
+      <h1 class="page-title">Instrucciones</h1>
+      <p class="page-lead">Cuatro pasos para planear y ejecutar un vuelo fotogramétrico sobre la mesa.</p>
+    </section>
+
+    <div class="steps">
+      <article class="panel glass step">
+        <div class="step-num" aria-hidden="true">01</div>
+        <div>
+          <h2>Parámetros de imágenes</h2>
+          <p>Define las condiciones de vuelo para garantizar una cobertura adecuada del área a fotografiar. El traslape horizontal y vertical determinan cuánto se superponen las imágenes entre sí, asegurando una correcta reconstrucción fotogramétrica. La altura de vuelo afecta directamente la resolución del modelo final.</p>
+          <div class="fields">
+          <div class="field">
+            <label><span class="label-text">Traslape horizontal</span><button type="button" class="info-btn" data-info="Porcentaje de superposición lateral entre líneas de vuelo consecutivas. Valores más altos (60-70%) mejoran la unión entre pasadas." aria-label="Más información">i</button></label>
+            <div class="input-wrap"><input type="number" value="60" tabindex="-1" readonly="readonly"><span class="unit">%</span></div>
+          </div>
+          <div class="field">
+            <label><span class="label-text">Traslape vertical</span><button type="button" class="info-btn" data-info="Porcentaje de superposición hacia adelante entre fotos consecutivas. Se recomienda entre 60% y 80% para mayor precisión." aria-label="Más información">i</button></label>
+            <div class="input-wrap"><input type="number" value="70" tabindex="-1" readonly="readonly"><span class="unit">%</span></div>
+          </div>
+          <div class="field">
+            <label><span class="label-text">Altura de vuelo</span><button type="button" class="info-btn" data-info="Altura de vuelo medida desde la cámara al terreno (en centímetros). Afecta la escala y el detalle de las imágenes." aria-label="Más información">i</button></label>
+            <div class="input-wrap"><input type="number" value="65" tabindex="-1" readonly="readonly"><span class="unit">cm</span></div>
+          </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel glass step">
+        <div class="step-num" aria-hidden="true">02</div>
+        <div>
+          <h2>Coordenadas de inicio</h2>
+          <p>Establece el punto inicial del recorrido fotogramétrico. Las coordenadas X1 y Y1 indican la posición de despegue o el primer punto donde comenzará la toma de fotografías.</p>
+          <div class="fields two">
+          <div class="field">
+            <label><span class="label-text">X1</span><button type="button" class="info-btn" data-info="Posición inicial en el eje X del área de vuelo. Determina el límite izquierdo de la cuadricula." aria-label="Más información">i</button></label>
+            <div class="input-wrap"><input type="number" value="10" tabindex="-1" readonly="readonly"><span class="unit">cm</span></div>
+          </div>
+          <div class="field">
+            <label><span class="label-text">Y1</span><button type="button" class="info-btn" data-info="Posición inicial en el eje Y del área de vuelo. Determina el límite inferior de la cuadricula." aria-label="Más información">i</button></label>
+            <div class="input-wrap"><input type="number" value="10" tabindex="-1" readonly="readonly"><span class="unit">cm</span></div>
+          </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel glass step">
+        <div class="step-num" aria-hidden="true">03</div>
+        <div>
+          <h2>Coordenadas de final</h2>
+          <p>Indica el punto donde finalizará la trayectoria de vuelo. Las coordenadas X2 y Y2 definen el límite del área que se cubrirá durante la captura de imágenes.</p>
+          <div class="fields two">
+          <div class="field">
+            <label><span class="label-text">X2</span><button type="button" class="info-btn" data-info="Posición final en el eje X del área de vuelo. Determina el límite derecho de la cuadricula." aria-label="Más información">i</button></label>
+            <div class="input-wrap"><input type="number" value="150" tabindex="-1" readonly="readonly"><span class="unit">cm</span></div>
+          </div>
+          <div class="field">
+            <label><span class="label-text">Y2</span><button type="button" class="info-btn" data-info="Posición final en el eje Y del área de vuelo. Determina el límite superior de la cuadricula." aria-label="Más información">i</button></label>
+            <div class="input-wrap"><input type="number" value="70" tabindex="-1" readonly="readonly"><span class="unit">cm</span></div>
+          </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel glass step">
+        <div class="step-num" aria-hidden="true">04</div>
+        <div>
+          <h2>Previsualizar y volar</h2>
+          <p>Antes de iniciar el vuelo real, puedes previsualizar la trayectoria generada con los parámetros definidos. Esto te permite verificar la cobertura del área, el número estimado de fotografías y la eficiencia del recorrido. Una vez revisado, puedes ejecutar el vuelo para capturar las imágenes automáticamente.</p>
+          <div class="actions">
+            <button type="button" class="btn-preview" onclick="goTo('index.html')"><span>Previsualizar</span></button>
+            <button type="button" class="btn-flight" onclick="goTo('index.html')"><span>Realizar vuelo</span></button>
+            <button type="button" class="btn-cancel" tabindex="-1"><span>Cancelar vuelo</span></button>
+          </div>
+        </div>
+      </article>
     </div>
-  </div>
+  </main>
 
-  <div class="container">
-    <h2>1. Parámetros de imágenes</h2>
-<h4>Define las condiciones de vuelo para garantizar una cobertura adecuada del área a fotografiar. El traslape horizontal y vertical determinan cuánto se superponen las imágenes entre sí, asegurando una correcta reconstrucción fotogramétrica. La altura de vuelo afecta directamente la resolución del modelo final.</h4>
-
-<div class="row">
-  <div>
-    <label>
-      <span class="label-text">Traslape Horizontal (%)</span>
-      <button class="info-btn" data-info="Porcentaje de superposición lateral entre líneas de vuelo consecutivas. Valores más altos (60-70%) mejoran la unión entre pasadas.">i</button>
-    </label>
-    <input type="number" min="0" max="100" value="60">
-  </div>
-
-  <div>
-    <label>
-      <span class="label-text">Traslape Vertical (%)</span>
-      <button class="info-btn" data-info="Porcentaje de superposición hacia adelante entre fotos consecutivas. Se recomienda entre 60% y 80% para mayor precisión.">i</button>
-    </label>
-    <input type="number" min="0" max="100" value="70">
-  </div>
-
-  <div>
-    <label>
-      <span class="label-text">Altura de vuelo (cm)</span>
-      <button class="info-btn" data-info="Altura de vuelo medida desde la cámara al terreno (en centímetros). Afecta la escala y el detalle de las imágenes.">i</button>
-    </label>
-    <input type="number" min="62" max="70" value="65">
-  </div>
-</div>
-
-<h2>2. Coordenadas de inicio</h2>
-<h4>Establece el punto inicial del recorrido fotogramétrico. Las coordenadas X1 y Y1 indican la posición de despegue o el primer punto donde comenzará la toma de fotografías.</h4>
-
-<div class="row">
-  <div>
-    <label>
-      <span class="label-text">Coordenada X1 (cm)</span>
-      <button class="info-btn" data-info="Posición inicial en el eje X del área de vuelo. Determina el límite izquierdo de la cuadricula.">i</button>
-    </label>
-    <input type="number" step="1" value="10">
-  </div>
-
-  <div>
-    <label>
-      <span class="label-text">Coordenada Y1 (cm)</span>
-      <button class="info-btn" data-info="Posición inicial en el eje Y del área de vuelo. Determina el límite inferior de la cuadricula.">i</button>
-    </label>
-    <input type="number" step="1" value="10">
-  </div>
-</div>
-
-<h2>3. Coordenadas de final</h2>
-<h4>Indica el punto donde finalizará la trayectoria de vuelo. Las coordenadas X2 y Y2 definen el límite del área que se cubrirá durante la captura de imágenes.</h4>
-
-<div class="row">
-  <div>
-    <label>
-      <span class="label-text">Coordenada X2 (cm)</span>
-      <button class="info-btn" data-info="Posición final en el eje X del área de vuelo. Determina el límite derecho de la cuadricula.">i</button>
-    </label>
-    <input type="number" step="1" value="150">
-  </div>
-
-  <div>
-    <label>
-      <span class="label-text">Coordenada Y2 (cm)</span>
-      <button class="info-btn" data-info="Posición final en el eje Y del área de vuelo. Determina el límite superior de la cuadricula.">i</button>
-    </label>
-    <input type="number" step="1" value="70">
-  </div>
-</div>
-
-<h2>4. Previsualizar y volar</h2>
-<h4>Antes de iniciar el vuelo real, puedes previsualizar la trayectoria generada con los parámetros definidos. Esto te permite verificar la cobertura del área, el número estimado de fotografías y la eficiencia del recorrido. Una vez revisado, puedes ejecutar el vuelo para capturar las imágenes automáticamente.</h4>
-
-<div class="row">
-  <button class="btn-preview">Previsualizar</button>
-  <button class="btn-flight">Realizar vuelo</button>
-  <button class="btn-cancel">Cancelar vuelo</button>
-</div>
-  </div>
-
-  <footer>
+  <footer class="site-footer">
     <p>Hecho por: <button class="darlenne" onclick="goTo('darlenne.html')">Darlenne Gardea</button> y Armando Chaparro</p>
+    <p class="footer-meta">Fotogramesa MK II · Simulador fotogramétrico</p>
   </footer>
 
   <script src="static/common.js"></script>
-
 </body>
 </html>

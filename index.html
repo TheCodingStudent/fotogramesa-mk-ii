@@ -2,173 +2,196 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Plan de vuelo y simulación de la Fotogramesa MK II.">
+  <meta name="theme-color" content="#04070c">
   <title>Fotogramesa MK II</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="static/style.css">
 </head>
 <body>
-  <div class="navbar">
-    <div class="nav-left">
-      <a href="#" class="nav-link" onclick="goTo('partners.html'); return false;">Compañeros</a>
-      <a href="#" class="nav-link" onclick="goTo('topography.html'); return false;">Topografía</a>
-      <a href="#" class="nav-link" onclick="goTo('presentation.html'); return false;">Presentación</a>
-    </div>
-
-    <div class="nav-center">
-      <h1 class="nav-title" id="fotogramesa-title">
-        FOTOGRAMESA
-        <a href="#" class="mk" onclick="goTo('thanks.html'); return false;" title="Yo soy Iron Man">MK II</a>
-      </h1>
-    </div>
-
-    <div class="nav-right">
-      <a href="#" class="nav-link" onclick="goTo('index.html'); return false;" style="font-weight: bold;">Plan de vuelo</a>
-      <a href="#" class="nav-link" onclick="goTo('instructions.html'); return false;">Instrucciones</a>
-    </div>
-  </div>
-
-  <div class="container">
-    <div class="row">
-  <div>
-    <label>
-      <span class="label-text">Traslape Horizontal (%)</span>
-      <button type="submit" class="info-btn" data-info="Porcentaje de superposición lateral entre líneas de vuelo consecutivas. Valores más altos (60-70%) mejoran la unión entre pasadas.">i</button>
-    </label>
-    <input type="number" id="traslapeH" min="0" max="100" value="60">
-  </div>
-  <div>
-    <label>
-      <span class="label-text">Traslape Vertical (%)</span>
-      <button class="info-btn" data-info="Porcentaje de superposición hacia adelante entre fotos consecutivas. Se recomienda entre 60% y 80% para mayor precisión.">i</button>
-    </label>
-    <input type="number" id="traslapeV" min="0" max="100" value="70">
-  </div>
-  <div>
-    <label>
-      <span class="label-text">Altura de vuelo (cm)</span>
-      <button class="info-btn" data-info="Altura de vuelo medida desde la cámara al terreno (en centímetros). Afecta la escala y el detalle de las imágenes.">i</button>
-    </label>
-    <input type="number" id="altura" min="62" max="70" value="62">
-  </div>
-</div>
-
-<!-- Fila 2 -->
-<div class="row">
-  <div>
-    <label>
-      <span class="label-text">Coordenada X1 (cm)</span>
-      <button class="info-btn" data-info="Posición inicial en el eje X del área de vuelo. Determina el límite izquierdo de la cuadricula.">i</button>
-    </label>
-    <input type="number" id="x1" step="1" value="10">
-  </div>
-  <div>
-    <label>
-      <span class="label-text">Coordenada Y1 (cm)</span>
-      <button class="info-btn" data-info="Posición inicial en el eje Y del área de vuelo. Determina el límite inferior de la cuadricula.">i</button>
-    </label>
-    <input type="number" id="y1" step="1" value="10">
-  </div>
-</div>
-
-<!-- Fila 3 -->
-<div class="row">
-  <div>
-    <label>
-      <span class="label-text">Coordenada X2 (cm)</span>
-      <button class="info-btn" data-info="Posición final en el eje X del área de vuelo. Determina el límite derecho de la cuadricula.">i</button>
-    </label>
-    <input type="number" id="x2" step="1" value="150">
-  </div>
-  <div>
-    <label>
-      <span class="label-text">Coordenada Y2 (cm)</span>
-      <button class="info-btn" data-info="Posición final en el eje Y del área de vuelo. Determina el límite superior de la cuadricula.">i</button>
-    </label>
-    <input type="number" id="y2" step="1" value="70">
-  </div>
-</div>
-</div>
-
-<div class="btn-row">
-  <button class="btn-preview" id="preview-btn" onclick="preview()"><span>Previsualizar</span></button>
-  <button class="btn-flight" id="flight-btn" onclick="flight()"><span>Realizar vuelo</span></button>
-  <button class="btn-cancel" id="cancel-btn" onclick="cancel()"><span>Cancelar vuelo</span></button>
-</div>
-
-<!-- Canvas -->
-<div>
-  <div><canvas id="flightCanvas"></canvas></div>
-</div>
-
-<div class="info-container">
-  <div class="info-panel">
-    <div class="info-row">
-      <div><strong>Ancho imagen:</strong> <span>2592 px</span></div>
-      <div><strong>Alto imagen:</strong> <span>1944 px</span></div>
-    </div>
-
-    <div class="info-row">
-      <div><strong>Distancia focal:</strong> <span>4 mm</span></div>
-      <div><strong>Sensor:</strong> <span>CMOS</span></div>
-    </div>
-    
-    <div class="info-row">
-      <div><strong>Cobertura (ancho):</strong> <span id="surfX">--</span></div>
-      <div><strong>Cobertura (alto):</strong> <span id="surfY">--</span></div>
-    </div>
-
-    <div class="info-row">
-      <div><strong>GSD (ancho):</strong> <span id="gsdX">--</span></div>
-      <div><strong>GSD (alto):</strong> <span id="gsdY">--</span></div>
-    </div>
-    
-    <div class="info-row">
-      <div><strong>Fotos por línea:</strong><span id="photos">--</span></div>
-      <div><strong>Lineas de vuelo:</strong><span id="lines">--</span></div>
-    </div>
-
-    <div class="info-row">
-      <div><strong>Total fotos:</strong><span id="totalPhotos">--</span></div>
-      <div><strong>Escala de vuelo:</strong> <span id="scale">--</span></div>
-    </div>
-    
-    <div class="info-row">
-      <div><strong>Tiempo de vuelo:</strong> <span id="time">--</span></div>
-      <div><strong>Tiempo transcurrido:</strong> <span id="distance">--</span></div>
-    </div>
-    
-    <div class="info-row">
-      <div><strong>a:</strong> <span id="coverH">--</span></div>
-      <div><strong>d:</strong> <span id="coverV">--</span></div>
-    </div>      
-
-    <div class="info-row">
-      <div>
-        <span><strong>Conexión:</strong> <span id="statusText"></span></span>
+  <header class="navbar glass">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div class="nav-title" id="fotogramesa-title">
+        FOTOGRAMESA <a href="#" class="mk" onclick="goTo('thanks.html'); return false;" title="Yo soy Iron Man">MK II</a>
       </div>
-      <span id="statusIndicator" class="indicator default"></span>
     </div>
 
+    <nav class="nav-links" aria-label="Secciones">
+      <a href="index.html" class="nav-link active" aria-current="page" onclick="goTo('index.html'); return false;">Plan de vuelo</a>
+      <a href="instructions.html" class="nav-link" onclick="goTo('instructions.html'); return false;">Instrucciones</a>
+      <a href="presentation.html" class="nav-link" onclick="goTo('presentation.html'); return false;">Presentación</a>
+      <a href="topography.html" class="nav-link" onclick="goTo('topography.html'); return false;">Topografía</a>
+      <a href="partners.html" class="nav-link" onclick="goTo('partners.html'); return false;">Compañeros</a>
+    </nav>
+
+    <div class="nav-meta" aria-hidden="true">
+      <span class="live-dot"></span>
+      <span>SIM</span>
+      <span id="hud-clock">--:--:--</span>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="page-head">
+      <span class="eyebrow">Centro de control</span>
+      <h1 class="page-title">Plan de vuelo fotogramétrico</h1>
+      <p class="page-lead">Define el área de la mesa, la altura y los traslapes; previsualiza la ruta y simula la captura de imágenes punto por punto.</p>
+    </section>
+
+    <div class="plan-layout">
+      <div class="col col-side">
+        <section class="panel glass controls" aria-labelledby="params-title">
+          <header class="panel-head">
+            <div class="titles">
+              <span class="eyebrow">01 · Parámetros</span>
+              <h2 id="params-title">Configuración del vuelo</h2>
+            </div>
+          </header>
+
+          <div class="field-group">
+            <h3 class="group-label">Captura</h3>
+            <div class="fields">
+            <div class="field">
+              <label for="traslapeH"><span class="label-text">Traslape horizontal</span><button type="button" class="info-btn" data-info="Porcentaje de superposición lateral entre líneas de vuelo consecutivas. Valores más altos (60-70%) mejoran la unión entre pasadas." aria-label="Más información">i</button></label>
+              <div class="input-wrap"><input type="number" id="traslapeH" min="0" max="100" value="60"><span class="unit">%</span></div>
+            </div>
+            <div class="field">
+              <label for="traslapeV"><span class="label-text">Traslape vertical</span><button type="button" class="info-btn" data-info="Porcentaje de superposición hacia adelante entre fotos consecutivas. Se recomienda entre 60% y 80% para mayor precisión." aria-label="Más información">i</button></label>
+              <div class="input-wrap"><input type="number" id="traslapeV" min="0" max="100" value="70"><span class="unit">%</span></div>
+            </div>
+            <div class="field">
+              <label for="altura"><span class="label-text">Altura de vuelo</span><button type="button" class="info-btn" data-info="Altura de vuelo medida desde la cámara al terreno (en centímetros). Afecta la escala y el detalle de las imágenes." aria-label="Más información">i</button></label>
+              <div class="input-wrap"><input type="number" id="altura" min="62" max="70" value="62"><span class="unit">cm</span></div>
+            </div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <h3 class="group-label">Área de vuelo</h3>
+            <div class="fields two">
+            <div class="field">
+              <label for="x1"><span class="label-text">X1</span><button type="button" class="info-btn" data-info="Posición inicial en el eje X del área de vuelo. Determina el límite izquierdo de la cuadricula." aria-label="Más información">i</button></label>
+              <div class="input-wrap"><input type="number" id="x1" step="1" value="10"><span class="unit">cm</span></div>
+            </div>
+            <div class="field">
+              <label for="y1"><span class="label-text">Y1</span><button type="button" class="info-btn" data-info="Posición inicial en el eje Y del área de vuelo. Determina el límite inferior de la cuadricula." aria-label="Más información">i</button></label>
+              <div class="input-wrap"><input type="number" id="y1" step="1" value="10"><span class="unit">cm</span></div>
+            </div>
+            <div class="field">
+              <label for="x2"><span class="label-text">X2</span><button type="button" class="info-btn" data-info="Posición final en el eje X del área de vuelo. Determina el límite derecho de la cuadricula." aria-label="Más información">i</button></label>
+              <div class="input-wrap"><input type="number" id="x2" step="1" value="150"><span class="unit">cm</span></div>
+            </div>
+            <div class="field">
+              <label for="y2"><span class="label-text">Y2</span><button type="button" class="info-btn" data-info="Posición final en el eje Y del área de vuelo. Determina el límite superior de la cuadricula." aria-label="Más información">i</button></label>
+              <div class="input-wrap"><input type="number" id="y2" step="1" value="70"><span class="unit">cm</span></div>
+            </div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn-preview" id="preview-btn" onclick="preview()"><span>Previsualizar</span></button>
+            <button class="btn-flight" id="flight-btn" onclick="flight()"><span>Realizar vuelo</span></button>
+            <button class="btn-cancel" id="cancel-btn" onclick="cancel()"><span>Cancelar vuelo</span></button>
+          </div>
+        </section>
+
+        <section class="panel glass capture" aria-labelledby="capture-title">
+          <header class="panel-head">
+            <div class="titles">
+              <span class="eyebrow">04 · Cámara</span>
+              <h2 id="capture-title">Última captura</h2>
+            </div>
+          </header>
+
+          <div class="photo-frame hud">
+            <img id="last-photo" alt="Última fotografía capturada">
+            <div class="photo-empty">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5"/></svg>
+              <span>Sin capturas</span>
+            </div>
+          </div>
+
+          <p class="capture-note">Durante el vuelo se usa la cámara del dispositivo; si no está disponible se generan fotos simuladas.</p>
+        </section>
+      </div>
+
+      <div class="col col-main">
+        <section class="panel glass viewport" aria-labelledby="view-title">
+          <header class="panel-head">
+            <div class="titles">
+              <span class="eyebrow">02 · Proyección</span>
+              <h2 id="view-title">Mesa de 160 × 80 cm</h2>
+            </div>
+            <div class="status-chip" role="status" aria-live="polite">
+              <span id="statusIndicator" class="indicator default"></span>
+              <span id="statusText"></span>
+            </div>
+          </header>
+
+          <div class="projection hud">
+            <canvas id="flightCanvas" aria-label="Vista de la mesa con la ruta de vuelo"></canvas>
+          </div>
+
+          <div class="legend" aria-hidden="true">
+            <span><i class="swatch plan"></i>Ruta planeada</span>
+            <span><i class="swatch done"></i>Recorrido</span>
+            <span><i class="swatch area"></i>Área de vuelo</span>
+            <span><i class="swatch shot"></i>Huella de la cámara</span>
+          </div>
+        </section>
+
+        <section class="panel glass telemetry" aria-labelledby="telemetry-title">
+          <header class="panel-head">
+            <div class="titles">
+              <span class="eyebrow">03 · Telemetría</span>
+              <h2 id="telemetry-title">Resultados del plan</h2>
+            </div>
+          </header>
+
+          <div class="metrics">
+            <div class="metric key"><span class="metric-label">Total de fotos</span><span class="metric-value" id="totalPhotos">--</span></div>
+            <div class="metric key"><span class="metric-label">Tiempo estimado</span><span class="metric-value" id="time">--</span></div>
+            <div class="metric key"><span class="metric-label">Tiempo transcurrido</span><span class="metric-value" id="distance">--</span></div>
+            <div class="metric key"><span class="metric-label">Escala de vuelo</span><span class="metric-value" id="scale">--</span></div>
+            <div class="metric"><span class="metric-label">Fotos por línea</span><span class="metric-value" id="photos">--</span></div>
+            <div class="metric"><span class="metric-label">Líneas de vuelo</span><span class="metric-value" id="lines">--</span></div>
+            <div class="metric"><span class="metric-label">Cobertura (ancho)</span><span class="metric-value" id="surfX">--</span></div>
+            <div class="metric"><span class="metric-label">Cobertura (alto)</span><span class="metric-value" id="surfY">--</span></div>
+            <div class="metric"><span class="metric-label">GSD (ancho)</span><span class="metric-value" id="gsdX">--</span></div>
+            <div class="metric"><span class="metric-label">GSD (alto)</span><span class="metric-value" id="gsdY">--</span></div>
+            <div class="metric"><span class="metric-label">Avance entre fotos (a)</span><span class="metric-value" id="coverH">--</span></div>
+            <div class="metric"><span class="metric-label">Separación de líneas (d)</span><span class="metric-value" id="coverV">--</span></div>
+          </div>
+
+          <div class="specs">
+            <span class="spec">Imagen <b>2592 × 1944 px</b></span>
+            <span class="spec">Distancia focal <b>4 mm</b></span>
+            <span class="spec">Sensor <b>CMOS</b></span>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div id="customAlert" class="modal" role="alertdialog" aria-modal="true" aria-labelledby="alertTitle" aria-describedby="alertMessage">
+    <div class="modal-content glass">
+      <h2 id="alertTitle">Advertencia</h2>
+      <p id="alertMessage">Mensaje de alerta</p>
+      <button id="alertOkBtn" class="btn-flight"><span>Aceptar</span></button>
+    </div>
   </div>
 
-  <img id="last-photo">
-
-</div>
-
-<div id="customAlert" class="modal">
-<div class="modal-content">
-  <h2 id="alertTitle">Advertencia</h2>
-  <p id="alertMessage">Mensaje de alerta</p>
-  <button id="alertOkBtn">Aceptar</button>
-</div>
-  </div>
-
-  <footer>
+  <footer class="site-footer">
     <p>Hecho por: <button class="darlenne" onclick="goTo('darlenne.html')">Darlenne Gardea</button> y Armando Chaparro</p>
+    <p class="footer-meta">Fotogramesa MK II · Simulador fotogramétrico</p>
   </footer>
 
   <script src="static/config.js"></script>
   <script src="static/common.js"></script>
   <script src="static/script.js"></script>
-
 </body>
 </html>

@@ -12,6 +12,16 @@ function showAlert(message) {
 }
 
 
+// RELOJ DEL HUD EN LA BARRA DE NAVEGACION
+(function startHudClock() {
+  const clock = document.getElementById('hud-clock');
+  if (!clock) return;
+  const tick = () => { clock.textContent = new Date().toLocaleTimeString('es-MX', { hour12: false }); };
+  tick();
+  setInterval(tick, 1000);
+})();
+
+
 function goTo(url) {
   if (window.flying) {
     showAlert("No puedes cambiar de página mientras el vuelo está en curso.");
