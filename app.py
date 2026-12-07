@@ -2,9 +2,6 @@ import os
 import cv2
 import time
 import json
-import serial
-import shutil
-import subprocess
 from flask import Flask, render_template, request, jsonify, Response
 
 app = Flask(__name__)
@@ -19,7 +16,6 @@ original_info = {
 # VARIABLES PARA EL CONTROL DE FLUJO DE LA FOTOGRAMESA
 flight_info = original_info.copy()
 run_flight = False
-arduino = None
 images = 0
 
 # CARGAR VARIABLES GLOBALES PARA COMPARTIR ENTRE JAVASCRIPT Y PYTHON
@@ -31,21 +27,13 @@ photo_path = os.path.join('static', 'images')
 try: os.remove(os.path.join(photo_path, 'ultima.jpg'))
 except FileNotFoundError: pass
 
-usb_path = '/media/Fotogramesa/ARACELY'
-
 
 def take_photo() -> None:
     """
-    Esta función se encarga de tomar la foto correspondiente. En el caso
-    de utilizarse en raspberry, se utiliza subprocess para tomar la foto
-    realizando un comando de rpicam.
+    Toma la foto correspondiente con la cámara disponible (OpenCV) y la
+    guarda como la última imagen para mostrarla en la interfaz.
     """
     global images
-
-    # image_path = os.path.join(photo_path, 'ultima.jpg')
-    # image_usb_path = os.path.join(usb_path, f'{images:04}.png')
-    # subprocess.run(["rpicam-still", "-t", "1", "-o", image_path])
-    # shutil.copy(image_path, image_usb_path)
 
     cam = cv2.VideoCapture(0)
     ret, frame = cam.read()
@@ -59,9 +47,8 @@ def take_photo() -> None:
 
 def cm_to_rev(axis: str, distance: float) -> float:
     """
-    Convierte distancias de centímetros a revoluciones para los
-    motores a pasos. Es necesario para obtener el tiempo de movimiento
-    y mandar el mensaje serialmente a Arduino para mover los ejes.
+    Convierte distancias de centímetros a revoluciones de los motores
+    a pasos. Es necesario para obtener el tiempo simulado de movimiento.
 
     El axis es utilizado para diferenciar la distancia que recorre cada
     eje. El eje z al ser vertical recorre una distancia diferente utilizando
@@ -144,44 +131,26 @@ def run():
     Ejecuta el recorrido fotogramétrico según los puntos recibidos.
 
     Esta ruta recibe mediante POST un conjunto de coordenadas (puntos) que 
-    representan el trayecto que debe seguir el sistema. El servidor envía 
-    comandos al Arduino para mover los ejes X, Y y Z, simulando el vuelo del 
-    dron o el desplazamiento del cabezal del prototipo.
+    representan el trayecto que debe seguir el sistema. El servidor simula
+    el movimiento de los ejes X, Y y Z del dron (sin hardware), tomando una
+    foto en cada punto.
 
     Variables globales:
-        flight_pos (dict): Contiene la posición actual en los ejes X e Y.
+        flight_info (dict): Contiene la posición actual y destino en X e Y.
         run_flight (bool): Controla si el recorrido está activo o detenido.
 
     Flujo general:
-        1. Establece conexión serial con Arduino.
-        2. Define la función `move()` para simular los desplazamientos.
-        3. Ejecuta los movimientos eje por eje según la secuencia de puntos.
-        4. Si la ejecución finaliza correctamente, retorna la posición al origen.
-        5. Devuelve una respuesta JSON indicando el estado de la operación.
+        1. Define la función `move()` para simular los desplazamientos.
+        2. Ejecuta los movimientos eje por eje según la secuencia de puntos.
+        3. Si la ejecución finaliza correctamente, retorna la posición al origen.
+        4. Devuelve una respuesta JSON indicando el estado de la operación.
     """
-    global flight_info, run_flight, arduino
+    global flight_info, run_flight
 
-    # OBTENEMOS LOS PUNTOS CALCULADOS EN EL BACKEND
+    # OBTENEMOS LOS PUNTOS CALCULADOS EN EL FRONTEND
     run_flight = True
     data = request.get_json()
     points = data.get('points', [])
-
-    # REALIZAMOS LA CONEXION. SE CONSIDERARON ESTOS PUERTOS PARA CONECTARSE A WINDOWS
-    # O A LA RASPBERRY, DE SER NECESARIO SE AGREGAN MAS A LA LISTA PARA MAYOR CONVENIENCIA
-    for port in config['ports']:
-        try:
-            arduino = serial.Serial(port=port, baudrate=config['baudrate'], timeout=config['timeout'])
-            break
-        except Exception as e: pass
-    else: arduino = None
-
-    # # SI NO SE CONECTO EL ARDUINO ENTONCES MOSTRAMOS UNA INDICACION
-    # if arduino is None:
-    #     return jsonify({"status": "offline", "message": "Sin conexión"}), 500
-    
-    # # ESPERAMOS UN TIEMPO PARA ASEGURAR LA CONEXION Y LIMPIAMOS LA CONSOLA PARA LOS MENSAJES
-    # time.sleep(timeout)
-    # arduino.reset_input_buffer()
 
     def move(
         axis: str, x0: float, y0: float,
@@ -189,19 +158,18 @@ def run():
         photo: bool=False
     ) -> None:
         """
-        Simula o ejecuta el movimiento de un eje específico.
+        Simula el movimiento de un eje específico.
 
         Parámetros:
             axis (str): Eje a mover ('x', 'y' o 'z').
             x0, y0 (float): Posición inicial.
             x1, y1 (float): Posición destino.
             z (float): Altura del eje Z, por defecto z_base cm.
-            travel: Añade el punto a la lista de recorrido.
-            wait: Indica si se realiza el tiempo de espera para tomar fotos.
+            photo (bool): Indica si se toma una foto al llegar al destino.
 
         Esta función calcula las revoluciones necesarias según la diferencia
         entre posiciones y simula el avance del eje, actualizando la variable
-        global flight_pos para reflejar el progreso en tiempo real.
+        global flight_info para reflejar el progreso en tiempo real.
         """
         global flight_info, run_flight
 
@@ -211,8 +179,6 @@ def run():
         dz = (z - config['z_base']) * (axis == 'z')
         if (revs := cm_to_rev(axis, dx + dy + dz)) == 0: return
 
-        # message_sent = f"{axis} {revs}\n"
-        # arduino.write(message_sent.encode("utf-8"))
         flight_info = {'x': x0, 'y': y0, 'target_x': x1, 'target_y': y1, 'photo': False}
         time.sleep(config['flight_speed'] * abs(revs))
         if not photo: return
@@ -224,8 +190,8 @@ def run():
 
 
     # SE REALIZA EL VUELO PUNTO POR PUNTO, SE ASEGURA QUE SOLO SE MUEVA UN EJE A LA VEZ
-    # EN CASO DE RECIBIR ALGUN ERROR ENTONCES SE ACTUALIZA LA INTERFAZ INDICANDO QUE HUBO
-    # UNA DESCONEXION, SI NO AL TERMINAR SE ACTUALIZA EL INDICADOR.
+    # EN CASO DE RECIBIR ALGUN ERROR ENTONCES SE ACTUALIZA LA INTERFAZ INDICANDO EL
+    # PROBLEMA, SI NO AL TERMINAR SE ACTUALIZA EL INDICADOR.
     try:
         x, y, z = 0, 0, data.get('z')
         move('z', 0, 0, 0, 0, z)
@@ -246,8 +212,6 @@ def run():
             move('y', 0, y0, 0, 0)
             move('z', 0, 0, 0, 0)
             flight_info = original_info.copy()
-
-            # arduino.close()
 
         if run_flight: return jsonify({"status": "online", "message": "Vuelo finalizado con éxito"})
         else: return jsonify({"status": "offline", "message": ""})
@@ -276,7 +240,7 @@ def progress_stream():
             if flight_info != last_info:
                 yield f'data: {json.dumps(flight_info)}\n\n'
                 last_info = flight_info
-                time.sleep(0.1)
+            time.sleep(0.1)
 
     return Response(event_stream(), mimetype='text/event-stream')
 
@@ -294,8 +258,6 @@ def cancel() -> None:
 
     flight_info = original_info.copy()
     run_flight = False
-
-    if arduino: arduino.write('return'.encode("utf-8"))
 
     time.sleep(0.2)
     return '', 204

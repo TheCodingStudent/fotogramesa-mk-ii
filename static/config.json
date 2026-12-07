@@ -2,13 +2,10 @@
     "photo_delay": 3,
     "flight_speed": 0.451,
 
-    "timeout": 3,
-    "baudrate": 9600,
     "x_cm_per_rev": 3.99,
     "y_cm_per_rev": 5.79,
     "z_cm_per_rev": 0.8,
     "z_base": 62,
-    "ports": ["COM3", "/dev/ttyACM0"],
 
     "f": 4,
     "imageWidth": 2592,

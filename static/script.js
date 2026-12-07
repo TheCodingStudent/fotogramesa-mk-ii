@@ -437,8 +437,8 @@ function drawMain() {
 
 // === Funciones para actualizar la interfaz ===
 function updateIndicator(state, message){
-  const indicador = document.getElementById('arduinoIndicator');
-  const indicadorTexto = document.getElementById('arduinoText');
+  const indicador = document.getElementById('statusIndicator');
+  const indicadorTexto = document.getElementById('statusText');
 
   indicador.classList.remove('offline');
   indicador.classList.remove('online');
@@ -685,8 +685,8 @@ function main() {
     height = canvas.height;
     innerWidth = width - (paddingX.left + paddingX.right);
     innerHeight = height - (paddingY.top + paddingY.bottom);
-    scaleX = innerWidth / tableWidth;
-    scaleY = innerHeight / tableHeight;
+    scaleX = innerWidth / window.config.tableWidth;
+    scaleY = innerHeight / window.config.tableHeight;
   });
 
   drawMain();
