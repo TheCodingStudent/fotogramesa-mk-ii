@@ -1,9 +1,33 @@
-{% extends "base.html" %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Te amo 3 millones</title>
+  <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+  <div class="navbar">
+    <div class="nav-left">
+      <a href="#" class="nav-link" onclick="goTo('partners.html'); return false;">Compañeros</a>
+      <a href="#" class="nav-link" onclick="goTo('topography.html'); return false;">Topografía</a>
+      <a href="#" class="nav-link" onclick="goTo('presentation.html'); return false;">Presentación</a>
+    </div>
 
-{% block title %}Te amo 3 millones{% endblock %}
+    <div class="nav-center">
+      <h1 class="nav-title" id="fotogramesa-title">
+        FOTOGRAMESA
+        <a href="#" class="mk" onclick="goTo('thanks.html'); return false;" title="Yo soy Iron Man">MK II</a>
+      </h1>
+    </div>
 
-{% block content %}
-<h1>Lo cierto es...</h1>
+    <div class="nav-right">
+      <a href="#" class="nav-link" onclick="goTo('index.html'); return false;" style="font-weight: bold;">Plan de vuelo</a>
+      <a href="#" class="nav-link" onclick="goTo('instructions.html'); return false;">Instrucciones</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <h1>Lo cierto es...</h1>
 
 <div style="width: 95%; margin: 0 auto;">
     <p>Yo me pregunto: ¿es mejor ser temido o respetado? Y yo digo, ¿es mucho pedir ambos? Con esto en mente les presento con humildad lo último en innovaciones topográficas. Señoras y señores, colegas y todos los curiosos que vinieron a ver qué estaba haciendo alguien con demasiado talento, a su consideración, la <strong>Fotogramesa</strong>.</p>
@@ -19,4 +43,13 @@
 
 
 <img  class="sign" src="static/images/Sign.png" alt="Mi Imagen">
-{% endblock %}
+  </div>
+
+  <footer>
+    <p>Hecho por: <button class="darlenne" onclick="goTo('darlenne.html')">Darlenne Gardea</button> y Armando Chaparro</p>
+  </footer>
+
+  <script src="static/common.js"></script>
+
+</body>
+</html>

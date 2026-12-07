@@ -1,15 +1,3 @@
-fetch('/static/config.json')
-.then(response => response.json())
-.then(data => {
-  window.config = data;  // Asignar a variable global
-  scaleX = innerWidth / window.config.tableWidth;
-  scaleY = innerHeight / window.config.tableHeight;
-  currentTime = performance.now();
-  main();
-  console.log('Configuración cargada:', window.config);
-})
-.catch(err => console.error('Error al cargar config.json:', err));
-
 // === Constantes de la UI ===
 let currentFrame = 0;
 const framesPerRev = 60;
@@ -19,9 +7,15 @@ const ctx = canvas.getContext('2d');
 const rect = canvas.getBoundingClientRect();
 let width = canvas.width = rect.width;
 let height = canvas.height = rect.height;
-const evtSource = new EventSource('/progress');
 const img = document.getElementById('last-photo');
 let flightStartTime = 0;
+
+// === Control de la simulación del vuelo ===
+let flightController = null;  // AbortController del vuelo en curso
+let flightSeq = 0;            // Identificador para descartar vuelos cancelados antes de iniciar
+let cameraStream = null;
+let cameraVideo = null;
+let photoCount = 0;
 
 let droneX = 0;
 let droneY = 0;
@@ -63,21 +57,9 @@ const traveledColor = 'rgba(0, 255, 0, 1)';
 const photoOutline = 'rgba(0, 255, 0, 0.5)';
 const photoFill = 'rgba(0, 255, 0, 0.15)';
 
-// === Sonidos e imágenes
-const imagePath = '/static/images/ultima.jpg';
+// === Sonidos y mensajes de voz ===
+const cameraSound = 'static/sounds/camera.mp3';
 const messages = {
-  "Sin conexión": [
-    "No se detecta enlace con los sistemas de vuelo. Quizá un simple ajuste restablezca la comunicación.",
-    "Conexión ausente. Los sistemas parecen tomarse una breve pausa técnica.",
-    "Sin comunicación con el módulo de vuelo. Esperando reconexión estable."
-  ],
-
-  "Desconectado": [
-    "La conexión con los sistemas de vuelo se ha interrumpido. Sugiero verificar el cable de enlace.",
-    "Desconexión detectada. Un repaso rápido al cable de conexión podría resolverlo.",
-    "El enlace se perdió. Recomiendo revisar la conexión física antes de continuar."
-  ],
-
   "El vuelo ha sido cancelado": [
     "Cancelando operación y regresando al punto de origen.",
     "Vuelo detenido. Iniciando secuencia de retorno a posición inicial.",
@@ -126,33 +108,10 @@ function parseTime(seconds) {
 }
 
 
-function showAlert(message) {
-  const modal = document.getElementById('customAlert');
-  document.getElementById('alertMessage').textContent = message;
-  modal.style.display = 'flex';
-  
-  document.getElementById('alertOkBtn').addEventListener('click', () => {
-    document.getElementById('customAlert').style.display = 'none';
-  });
-}
-
-
-function goTo(url) {
-  console.log(url, window.flying)
-
-  if (window.flying) {
-    showAlert("No puedes cambiar de página mientras el vuelo está en curso.");
-    return;
-  }
-
-  if (window.location.href === url) return;
-  window.location.href = url;
-}
-
-
 function validate(property, min, max, units=''){
   const input = document.getElementById(property);
   let value = parseFloat(input.value);
+  if (isNaN(value)) input.value = value = min;
   if (value < min || value > max){
     showAlert(`El valor de ${property} debe estar entre ${min}${units} y ${max}${units}.`);
     value = Math.max(Math.min(value, max), min);
@@ -334,7 +293,7 @@ function drawDrone() {
 
   if (axis !== '') {
     const expectedTime = Math.abs(window.config.flight_speed * (dx + dy));
-    t = Math.min(elapsedTime / (1000 * expectedTime), 1);
+    const t = Math.min(elapsedTime / (1000 * expectedTime), 1);
     currentX = droneX + (targetX - droneX) * t;
     currentY = droneY + (targetY - droneY) * t;
   }
@@ -594,26 +553,172 @@ async function calculate() {
 }
 
 
-function flight() {  
-  const z = parseFloat(document.getElementById('altura').value);
-  
+// === Simulación del vuelo (antes se ejecutaba en el servidor) ===
+function sleep(ms, signal) {
+  return new Promise((resolve, reject) => {
+    if (signal.aborted) return reject(signal.reason);
+    const id = setTimeout(resolve, ms);
+    signal.addEventListener('abort', () => { clearTimeout(id); reject(signal.reason); }, { once: true });
+  });
+}
+
+
+async function startCamera(seq) {
+  // LA CAMARA DEL NAVEGADOR ES OPCIONAL: SI NO HAY, SE NIEGA EL PERMISO O NO RESPONDE
+  // EN 5 SEGUNDOS (P. EJ. PERMISO SIN CONTESTAR) EL VUELO SIGUE CON FOTOS SIMULADAS
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
+  const timeout = ms => new Promise((_, reject) => setTimeout(() => reject(new Error('La cámara no respondió')), ms));
+
+  const request = navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+  // SI EL STREAM LLEGA TARDE O EL VUELO YA SE CANCELO, SE APAGA PARA NO DEJAR LA CAMARA ENCENDIDA
+  request.then(stream => setTimeout(() => {
+    if (stream !== cameraStream) stream.getTracks().forEach(track => track.stop());
+  }, 0)).catch(() => {});
+
+  try {
+    const stream = await Promise.race([request, timeout(5000)]);
+    if (seq !== flightSeq) return;
+    cameraStream = stream;
+    cameraVideo = document.createElement('video');
+    cameraVideo.muted = true;
+    cameraVideo.playsInline = true;
+    cameraVideo.srcObject = stream;
+    await Promise.race([cameraVideo.play(), timeout(3000)]);
+  } catch (err) {
+    console.warn('Cámara no disponible, se usarán fotos simuladas:', err);
+    if (seq === flightSeq) stopCamera();
+  }
+}
+
+
+function stopCamera() {
+  if (cameraStream) cameraStream.getTracks().forEach(track => track.stop());
+  cameraStream = null;
+  cameraVideo = null;
+}
+
+
+function takePhoto(x, y) {
+  photoCount++;
+  const photo = document.createElement('canvas');
+  const pctx = photo.getContext('2d');
+
+  if (cameraVideo && cameraVideo.videoWidth > 0) {
+    photo.width = cameraVideo.videoWidth;
+    photo.height = cameraVideo.videoHeight;
+    pctx.drawImage(cameraVideo, 0, 0);
+  } else {
+    // FOTO SIMULADA CON LA MISMA PROPORCION QUE EL SENSOR
+    photo.width = 640;
+    photo.height = Math.round(640 * window.config.imageHeight / window.config.imageWidth);
+    pctx.fillStyle = '#10151c';
+    pctx.fillRect(0, 0, photo.width, photo.height);
+    pctx.strokeStyle = 'rgba(137, 203, 253, 0.25)';
+    for (let gx = 0; gx <= photo.width; gx += 40) { pctx.beginPath(); pctx.moveTo(gx, 0); pctx.lineTo(gx, photo.height); pctx.stroke(); }
+    for (let gy = 0; gy <= photo.height; gy += 40) { pctx.beginPath(); pctx.moveTo(0, gy); pctx.lineTo(photo.width, gy); pctx.stroke(); }
+    pctx.fillStyle = '#ffffff';
+    pctx.textAlign = 'center';
+    pctx.font = 'bold 36px Orbitron, sans-serif';
+    pctx.fillText(`FOTO ${String(photoCount).padStart(4, '0')}`, photo.width / 2, photo.height / 2 - 10);
+    pctx.font = '22px Orbitron, sans-serif';
+    pctx.fillText(`X: ${x.toFixed(1)} cm   Y: ${y.toFixed(1)} cm`, photo.width / 2, photo.height / 2 + 30);
+  }
+
+  img.src = photo.toDataURL('image/jpeg', 0.85);
+}
+
+
+function onProgress({ x, y, target_x, target_y, photo }) {
+  if (!photo) {
+    elapsedTime = 0;
+    currentTime = performance.now();
+    droneX = x;
+    droneY = y;
+    targetX = target_x;
+    targetY = target_y;
+    return;
+  }
+
+  new Audio(cameraSound).play().catch(() => {});
+  traveledPoints.push([x, y]);
+  traveledCheckpoints.push([x, y]);
+}
+
+
+async function runFlight(points, z, signal) {
+  const cfg = window.config;
+
+  // MUEVE UN SOLO EJE Y ESPERA EL TIEMPO QUE TARDARIA EL MOTOR A PASOS
+  async function move(axis, x0, y0, x1, y1, dz = 0) {
+    const distance = { x: x1 - x0, y: y1 - y0, z: dz }[axis];
+    const revs = distance / cfg[`${axis}_cm_per_rev`];
+    if (revs === 0) return;
+
+    onProgress({ x: x0, y: y0, target_x: x1, target_y: y1, photo: false });
+    await sleep(1000 * cfg.flight_speed * Math.abs(revs), signal);
+  }
+
+  async function photo(x, y) {
+    await sleep(1000 * cfg.photo_delay, signal);
+    takePhoto(x, y);
+    onProgress({ x, y, target_x: x, target_y: y, photo: true });
+    await sleep(1000 * cfg.photo_delay, signal);
+  }
+
+  // SUBE A LA ALTURA DE VUELO, RECORRE LOS PUNTOS (UN EJE A LA VEZ) Y REGRESA AL ORIGEN
+  const dz = z - cfg.z_base;
+  let x = 0, y = 0;
+  await move('z', 0, 0, 0, 0, dz);
+
+  for (const [x1, y1] of points) {
+    await move('x', x, y, x1, y);
+    await move('y', x1, y, x1, y1);
+    await photo(x1, y1);
+    x = x1;
+    y = y1;
+  }
+
+  await move('x', x, y, 0, y);
+  await move('y', 0, y, 0, 0);
+  await move('z', 0, 0, 0, 0, -dz);
+  onProgress({ x: 0, y: 0, target_x: 0, target_y: 0, photo: false });
+}
+
+
+function flight() {
+  const z = validate('altura', window.config.minZ, window.config.maxZ, 'cm');
+
   if (calculatedPoints.length === 0) return updateIndicator('warning', 'Realice la previsualización del vuelo');
+  if (window.flying) return;
   window.flying = true;
   updateIndicator('online', 'En línea');
 
+  traveledPoints = [];
+  traveledCheckpoints = [];
+  photoCount = 0;
   flightStartTime = performance.now() + 5000;
+  const seq = ++flightSeq;
+  const cameraReady = startCamera(seq);
 
-  setTimeout(() => {
-    fetch('/run', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ points: calculatedPoints, z: z })
-    })
-    .then(res => res.json())
-    .then(data => {
+  setTimeout(async () => {
+    await cameraReady;
+    if (seq !== flightSeq) return;  // EL VUELO SE CANCELO ANTES DE DESPEGAR
+    flightStartTime = performance.now() + 1000;  // POR SI EL PERMISO DE CAMARA TARDO
+
+    flightController = new AbortController();
+    try {
+      await runFlight(calculatedPoints, z, flightController.signal);
       window.flying = false;
-      updateIndicator(data.status, data.message);
-    })
+      updateIndicator('online', 'Vuelo finalizado con éxito');
+    } catch (err) {
+      if (flightController.signal.aborted) return;  // CANCELADO POR EL USUARIO
+      console.error('Error en la simulación del vuelo:', err);
+      window.flying = false;
+      updateIndicator('warning', 'Error en el vuelo');
+    } finally {
+      flightController = null;
+      if (seq === flightSeq) stopCamera();
+    }
   }, 4000);
 }
 
@@ -623,6 +728,10 @@ function cancel() {
     updateIndicator('offline', 'No hay ningún vuelo activo');
     return
   }
+
+  flightSeq++;
+  if (flightController) flightController.abort();
+  stopCamera();
 
   window.flying = false;
   showPreview = false;
@@ -635,59 +744,37 @@ function cancel() {
   targetX = 0;
   targetY = 0;
 
-  fetch('/cancel', {method: 'POST'})
-  .then(response => {
-    if (response.status === 204) updateIndicator('offline', 'El vuelo ha sido cancelado');
-    else updateIndicator('offline', 'Error al cancelar el vuelo');
-  })
-  .catch(err => { console.error('Error al cancelar el vuelo:', err); });
+  updateIndicator('offline', 'El vuelo ha sido cancelado');
+}
+
+
+function resizeCanvas() {
+  const rect = canvas.getBoundingClientRect();
+  width = canvas.width = rect.width;
+  height = canvas.height = rect.height;
+  innerWidth = width - (paddingX.left + paddingX.right);
+  innerHeight = height - (paddingY.top + paddingY.bottom);
+  scaleX = innerWidth / window.config.tableWidth;
+  scaleY = innerHeight / window.config.tableHeight;
 }
 
 
 // === Acciones al iniciar la pagina ===
 function main() {
+  window.config = CONFIG;
+  scaleX = innerWidth / window.config.tableWidth;
+  scaleY = innerHeight / window.config.tableHeight;
+  currentTime = performance.now();
+
   if (Math.random() > 0.95) {
     document.getElementById("fotogramesa-title").innerHTML = `
-      FITOGRAMESA <a href="#" class="mk" onclick="goTo('/iloveu3000'); return false;">MK II</a>
+      FITOGRAMESA <a href="#" class="mk" onclick="goTo('thanks.html'); return false;">MK II</a>
     `;
   }
 
-  evtSource.onmessage = function(event) {
-    const data = JSON.parse(event.data);
-    const { x, y, target_x, target_y, photo } = data;
-    console.log(data);
-
-    if (!photo) {
-      elapsedTime = 0;
-      currentTime = performance.now();
-      droneX = x;
-      droneY = y;
-      targetX = target_x;
-      targetY = target_y;
-    }
-
-    if (photo) {
-      const clickSound = new Audio('/static/sounds/camera.mp3');
-      clickSound.play();
-      img.src = imagePath + '?' + new Date().getTime();
-
-      traveledPoints.push([x, y]);
-      traveledCheckpoints.push([x, y]);
-    }
-  };
-  
-  window.addEventListener("beforeunload", () => {
-    navigator.sendBeacon("/cancel");
-  });
-  
-  window.addEventListener('resize', () => {
-    width = canvas.width;
-    height = canvas.height;
-    innerWidth = width - (paddingX.left + paddingX.right);
-    innerHeight = height - (paddingY.top + paddingY.bottom);
-    scaleX = innerWidth / window.config.tableWidth;
-    scaleY = innerHeight / window.config.tableHeight;
-  });
-
+  window.addEventListener('resize', resizeCanvas);
   drawMain();
 }
+
+
+main();

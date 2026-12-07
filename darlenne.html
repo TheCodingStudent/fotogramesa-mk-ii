@@ -1,9 +1,33 @@
-{% extends "base.html" %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Para mi bebita</title>
+  <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+  <div class="navbar">
+    <div class="nav-left">
+      <a href="#" class="nav-link" onclick="goTo('partners.html'); return false;">Compañeros</a>
+      <a href="#" class="nav-link" onclick="goTo('topography.html'); return false;">Topografía</a>
+      <a href="#" class="nav-link" onclick="goTo('presentation.html'); return false;">Presentación</a>
+    </div>
 
-{% block title %}Para mi bebita{% endblock %}
+    <div class="nav-center">
+      <h1 class="nav-title" id="fotogramesa-title">
+        FOTOGRAMESA
+        <a href="#" class="mk" onclick="goTo('thanks.html'); return false;" title="Yo soy Iron Man">MK II</a>
+      </h1>
+    </div>
 
-{% block content %}
-<h1>Para mi hermosa bebita</h1>
+    <div class="nav-right">
+      <a href="#" class="nav-link" onclick="goTo('index.html'); return false;" style="font-weight: bold;">Plan de vuelo</a>
+      <a href="#" class="nav-link" onclick="goTo('instructions.html'); return false;">Instrucciones</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <h1>Para mi hermosa bebita</h1>
 
 <div style="width: 95%; margin: 0 auto;">
     <p>Hola, bebita!! espero que estés tan emocionada como yo de ver esta nueva versión. Llevo trabajando en ella bastante rato, al parecer si fue algo de reto el aprender 3 lenguajes de programación extra, pero vale totalmente la pena. He estado trabajando en este proyecto pensando en tu carita de emoción cuando por fin logre hacerlo funcionar, no sé si te revelaré esto o no, aunque me muero de ganas de hacerlo. Son las 2:12am del 16 de agosto. Hoy saliste con tus amigos y necesitaba darte espacio, no puedo dormir, sigo con algo atorado en mi corazón sobre lo que pasó, asi que hago lo único que se hacer, ponerme a trabajar y hacer algo productivo jajaja.</p>
@@ -17,5 +41,13 @@
 
     <h2>Mi corazón es tuyo, lo hice para ti.</h2>
 </div>
+  </div>
 
-{% endblock %}
+  <footer>
+    <p>Hecho por: <button class="darlenne" onclick="goTo('darlenne.html')">Darlenne Gardea</button> y Armando Chaparro</p>
+  </footer>
+
+  <script src="static/common.js"></script>
+
+</body>
+</html>

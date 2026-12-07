@@ -1,10 +1,33 @@
-{% extends "base.html" %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Carta a la topografía</title>
+  <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+  <div class="navbar">
+    <div class="nav-left">
+      <a href="#" class="nav-link" onclick="goTo('partners.html'); return false;">Compañeros</a>
+      <a href="#" class="nav-link" onclick="goTo('topography.html'); return false;">Topografía</a>
+      <a href="#" class="nav-link" onclick="goTo('presentation.html'); return false;">Presentación</a>
+    </div>
 
-{% block title %}Carta a la topografía{% endblock %}
+    <div class="nav-center">
+      <h1 class="nav-title" id="fotogramesa-title">
+        FOTOGRAMESA
+        <a href="#" class="mk" onclick="goTo('thanks.html'); return false;" title="Yo soy Iron Man">MK II</a>
+      </h1>
+    </div>
 
-{% block content %}
+    <div class="nav-right">
+      <a href="#" class="nav-link" onclick="goTo('index.html'); return false;" style="font-weight: bold;">Plan de vuelo</a>
+      <a href="#" class="nav-link" onclick="goTo('instructions.html'); return false;">Instrucciones</a>
+    </div>
+  </div>
 
-<div style="width: 80%; margin: 0 auto;">
+  <div class="container">
+    <div style="width: 80%; margin: 0 auto;">
     <p>Querida Topografía,</p>
     
     <p>Desde tiempos inmemoriales, has sido la ciencia que nos permite comprender y representar la tierra que habitamos. A través de tus principios, logramos transformar lo intangible en mapas, planos y datos que guían nuestro camino y nuestras construcciones. Eres la disciplina que une la precisión con la creatividad, la matemática con el arte, y la observación con la visión del futuro.</p>
@@ -19,4 +42,13 @@
 </div>
 
 <img class="sign" src="static/images/Sign.png" alt="Mi Imagen">
-{% endblock %}
+  </div>
+
+  <footer>
+    <p>Hecho por: <button class="darlenne" onclick="goTo('darlenne.html')">Darlenne Gardea</button> y Armando Chaparro</p>
+  </footer>
+
+  <script src="static/common.js"></script>
+
+</body>
+</html>

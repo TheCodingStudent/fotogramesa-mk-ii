@@ -1,10 +1,33 @@
-{% extends "base.html" %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Fotogramesa MK II</title>
+  <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+  <div class="navbar">
+    <div class="nav-left">
+      <a href="#" class="nav-link" onclick="goTo('partners.html'); return false;">Compañeros</a>
+      <a href="#" class="nav-link" onclick="goTo('topography.html'); return false;">Topografía</a>
+      <a href="#" class="nav-link" onclick="goTo('presentation.html'); return false;">Presentación</a>
+    </div>
 
-{% block title %}Fotogramesa MK II{% endblock %}
+    <div class="nav-center">
+      <h1 class="nav-title" id="fotogramesa-title">
+        FOTOGRAMESA
+        <a href="#" class="mk" onclick="goTo('thanks.html'); return false;" title="Yo soy Iron Man">MK II</a>
+      </h1>
+    </div>
 
-{% block content %}
+    <div class="nav-right">
+      <a href="#" class="nav-link" onclick="goTo('index.html'); return false;" style="font-weight: bold;">Plan de vuelo</a>
+      <a href="#" class="nav-link" onclick="goTo('instructions.html'); return false;">Instrucciones</a>
+    </div>
+  </div>
 
-<div class="row">
+  <div class="container">
+    <div class="row">
   <div>
     <label>
       <span class="label-text">Traslape Horizontal (%)</span>
@@ -137,5 +160,15 @@
   <p id="alertMessage">Mensaje de alerta</p>
   <button id="alertOkBtn">Aceptar</button>
 </div>
+  </div>
 
-{% endblock %}
+  <footer>
+    <p>Hecho por: <button class="darlenne" onclick="goTo('darlenne.html')">Darlenne Gardea</button> y Armando Chaparro</p>
+  </footer>
+
+  <script src="static/config.js"></script>
+  <script src="static/common.js"></script>
+  <script src="static/script.js"></script>
+
+</body>
+</html>

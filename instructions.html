@@ -1,9 +1,33 @@
-{% extends "base.html" %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Instrucciones</title>
+  <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+  <div class="navbar">
+    <div class="nav-left">
+      <a href="#" class="nav-link" onclick="goTo('partners.html'); return false;">Compañeros</a>
+      <a href="#" class="nav-link" onclick="goTo('topography.html'); return false;">Topografía</a>
+      <a href="#" class="nav-link" onclick="goTo('presentation.html'); return false;">Presentación</a>
+    </div>
 
-{% block title %}Instrucciones{% endblock %}
+    <div class="nav-center">
+      <h1 class="nav-title" id="fotogramesa-title">
+        FOTOGRAMESA
+        <a href="#" class="mk" onclick="goTo('thanks.html'); return false;" title="Yo soy Iron Man">MK II</a>
+      </h1>
+    </div>
 
-{% block content %}
-<h2>1. Parámetros de imágenes</h2>
+    <div class="nav-right">
+      <a href="#" class="nav-link" onclick="goTo('index.html'); return false;" style="font-weight: bold;">Plan de vuelo</a>
+      <a href="#" class="nav-link" onclick="goTo('instructions.html'); return false;">Instrucciones</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <h2>1. Parámetros de imágenes</h2>
 <h4>Define las condiciones de vuelo para garantizar una cobertura adecuada del área a fotografiar. El traslape horizontal y vertical determinan cuánto se superponen las imágenes entre sí, asegurando una correcta reconstrucción fotogramétrica. La altura de vuelo afecta directamente la resolución del modelo final.</h4>
 
 <div class="row">
@@ -82,4 +106,13 @@
   <button class="btn-flight">Realizar vuelo</button>
   <button class="btn-cancel">Cancelar vuelo</button>
 </div>
-{% endblock %}
+  </div>
+
+  <footer>
+    <p>Hecho por: <button class="darlenne" onclick="goTo('darlenne.html')">Darlenne Gardea</button> y Armando Chaparro</p>
+  </footer>
+
+  <script src="static/common.js"></script>
+
+</body>
+</html>
