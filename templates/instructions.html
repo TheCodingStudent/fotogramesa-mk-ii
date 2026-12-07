@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}Instrucciones{% endblock %}
+
+{% block content %}
+<h2>1. Parámetros de imágenes</h2>
+<h4>Define las condiciones de vuelo para garantizar una cobertura adecuada del área a fotografiar. El traslape horizontal y vertical determinan cuánto se superponen las imágenes entre sí, asegurando una correcta reconstrucción fotogramétrica. La altura de vuelo afecta directamente la resolución del modelo final.</h4>
+
+<div class="row">
+  <div>
+    <label>
+      <span class="label-text">Traslape Horizontal (%)</span>
+      <button class="info-btn" data-info="Porcentaje de superposición lateral entre líneas de vuelo consecutivas. Valores más altos (60-70%) mejoran la unión entre pasadas.">i</button>
+    </label>
+    <input type="number" min="0" max="100" value="60">
+  </div>
+
+  <div>
+    <label>
+      <span class="label-text">Traslape Vertical (%)</span>
+      <button class="info-btn" data-info="Porcentaje de superposición hacia adelante entre fotos consecutivas. Se recomienda entre 60% y 80% para mayor precisión.">i</button>
+    </label>
+    <input type="number" min="0" max="100" value="70">
+  </div>
+
+  <div>
+    <label>
+      <span class="label-text">Altura de vuelo (cm)</span>
+      <button class="info-btn" data-info="Altura de vuelo medida desde la cámara al terreno (en centímetros). Afecta la escala y el detalle de las imágenes.">i</button>
+    </label>
+    <input type="number" min="62" max="70" value="65">
+  </div>
+</div>
+
+<h2>2. Coordenadas de inicio</h2>
+<h4>Establece el punto inicial del recorrido fotogramétrico. Las coordenadas X1 y Y1 indican la posición de despegue o el primer punto donde comenzará la toma de fotografías.</h4>
+
+<div class="row">
+  <div>
+    <label>
+      <span class="label-text">Coordenada X1 (cm)</span>
+      <button class="info-btn" data-info="Posición inicial en el eje X del área de vuelo. Determina el límite izquierdo de la cuadricula.">i</button>
+    </label>
+    <input type="number" step="1" value="10">
+  </div>
+
+  <div>
+    <label>
+      <span class="label-text">Coordenada Y1 (cm)</span>
+      <button class="info-btn" data-info="Posición inicial en el eje Y del área de vuelo. Determina el límite inferior de la cuadricula.">i</button>
+    </label>
+    <input type="number" step="1" value="10">
+  </div>
+</div>
+
+<h2>3. Coordenadas de final</h2>
+<h4>Indica el punto donde finalizará la trayectoria de vuelo. Las coordenadas X2 y Y2 definen el límite del área que se cubrirá durante la captura de imágenes.</h4>
+
+<div class="row">
+  <div>
+    <label>
+      <span class="label-text">Coordenada X2 (cm)</span>
+      <button class="info-btn" data-info="Posición final en el eje X del área de vuelo. Determina el límite derecho de la cuadricula.">i</button>
+    </label>
+    <input type="number" step="1" value="150">
+  </div>
+
+  <div>
+    <label>
+      <span class="label-text">Coordenada Y2 (cm)</span>
+      <button class="info-btn" data-info="Posición final en el eje Y del área de vuelo. Determina el límite superior de la cuadricula.">i</button>
+    </label>
+    <input type="number" step="1" value="70">
+  </div>
+</div>
+
+<h2>4. Previsualizar y volar</h2>
+<h4>Antes de iniciar el vuelo real, puedes previsualizar la trayectoria generada con los parámetros definidos. Esto te permite verificar la cobertura del área, el número estimado de fotografías y la eficiencia del recorrido. Una vez revisado, puedes ejecutar el vuelo para capturar las imágenes automáticamente.</h4>
+
+<div class="row">
+  <button class="btn-preview">Previsualizar</button>
+  <button class="btn-flight">Realizar vuelo</button>
+  <button class="btn-cancel">Cancelar vuelo</button>
+</div>
+{% endblock %}

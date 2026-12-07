@@ -1,0 +1,41 @@
+<!-- templates/base.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}{% endblock %}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="navbar">
+    <div class="nav-left">
+      <a href="#" class="nav-link" onclick="goTo('/partners'); return false;">Compañeros</a>
+      <a href="#" class="nav-link" onclick="goTo('/topography'); return false;">Topografía</a>
+      <a href="#" class="nav-link" onclick="goTo('/presentation'); return false;">Presentación</a>
+    </div>
+
+    <div class="nav-center">
+      <h1 class="nav-title" id="fotogramesa-title">
+        FOTOGRAMESA
+        <a href="#" class="mk" onclick="goTo('/iloveu3000'); return false;" title="Yo soy Iron Man">MK II</a>
+      </h1>
+    </div>
+
+    <div class="nav-right">
+      <a href="#" class="nav-link" onclick="goTo('/'); return false;" style="font-weight: bold;">Plan de vuelo</a>
+      <a href="#" class="nav-link" onclick="goTo('/instructions'); return false;">Instrucciones</a>
+    </div>
+  </div>
+
+  <div class="container">
+    {% block content %}{% endblock %}
+  </div class="container">
+
+  <footer>
+    <p>Hecho por: <button class="darlenne" onclick="goTo('/darlenne')">Darlenne Gardea</button> y Armando Chaparro</p>
+  </footer>
+
+  <script src="/static/script.js"></script>
+
+</body>
+</html>

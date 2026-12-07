@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}Gracias, compañeros{% endblock %}
+
+{% block content %}
+<div class="galeria">
+  <h1 class="nombre" id="nombre"></h1>
+  <p class="frase" id="frase"></p>
+  <div class="contenido">
+    <img id="foto" src="{{ url_for('static', filename='images/Todos.jpg') }}">
+    <div class="descripcion" id="descripcion"></div>
+  </div>
+</div>
+
+<div class="btn-row">
+  <button class="btn-preview" onclick="anterior()">⟵ Anterior</button>
+  <button class="btn-preview" onclick="siguiente()">Siguiente ⟶</button>
+</div>
+
+<script>
+  async function readDesc(name) {
+    try {
+      const response = await fetch(`/static/descriptions/${name}.txt`);
+      if (!response.ok) throw new Error("No se pudo leer el archivo");
+      const text = await response.text();
+      return text.trim();
+    } catch (error) {
+      console.error(`Error cargando frase de ${name}:`, error);
+      return "(Frase no disponible)";
+    }
+  }
+
+  async function loadDesc() {
+    for (let foto of fotos) {
+      if (foto.nombre !== "Topografía por siempre") {
+        foto.desc = await readDesc(foto.nombre);
+      }
+    }
+  }
+
+  const fotos = [
+      { nombre: "Topografía por siempre", frase: "Naturam Subiecit Aliis", src: "{{ url_for('static', filename='images/Todos.jpg') }}", desc: '"El topógrafo es el poeta que describe matemáticamente lo que la superficie no puede decir por si misma."' },
+      { nombre: "Rafa", frase: '"Del suelo se aprende a tocar el cielo porque caer enseña lo que el éxito olvida"', src: "{{ url_for('static', filename='images/Rafa.jpg') }}", desc: "" },
+      { nombre: "Fernanda", frase: '"Eres grande que nadie te diga lo contrario"', src: "{{ url_for('static', filename='images/Fernanda.jpg') }}", desc: ""},
+      { nombre: "Diana", frase: "", src: "{{ url_for('static', filename='images/Diana.jpg') }}", desc: "" }
+  ];
+
+  loadDesc();
+
+  let index = 0;
+  const img = document.getElementById("foto");
+  const desc = document.getElementById("descripcion");
+  const nombre = document.getElementById("nombre");
+  const frase = document.getElementById("frase");
+
+  function goTo(url) {
+    if (window.flying) {
+      showAlert("No puedes cambiar de página mientras el vuelo está en curso.");
+      return;
+    }
+
+    if (window.location.href === url) return;
+    window.location.href = url;
+  }
+
+  function mostrarFoto(i) {
+    img.style.opacity = 0;
+    desc.style.opacity = 0;
+    setTimeout(() => {
+      img.src = fotos[i].src;
+      desc.textContent = fotos[i].desc;
+      nombre.textContent = fotos[i].nombre;
+      frase.textContent = fotos[i].frase;
+      img.style.opacity = 1;
+      desc.style.opacity = 1;
+    }, 250);
+  }
+
+  function anterior() {
+    index = (index - 1 + fotos.length) % fotos.length;
+    mostrarFoto(index);
+  }
+
+  function siguiente() {
+    index = (index + 1) % fotos.length;
+    mostrarFoto(index);
+  }
+
+  mostrarFoto(0);
+
+</script>
+
+{% endblock %}

@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+
+{% block title %}Fotogramesa MK II{% endblock %}
+
+{% block content %}
+
+<div class="row">
+  <div>
+    <label>
+      <span class="label-text">Traslape Horizontal (%)</span>
+      <button type="submit" class="info-btn" data-info="Porcentaje de superposición lateral entre líneas de vuelo consecutivas. Valores más altos (60-70%) mejoran la unión entre pasadas.">i</button>
+    </label>
+    <input type="number" id="traslapeH" min="0" max="100" value="60">
+  </div>
+  <div>
+    <label>
+      <span class="label-text">Traslape Vertical (%)</span>
+      <button class="info-btn" data-info="Porcentaje de superposición hacia adelante entre fotos consecutivas. Se recomienda entre 60% y 80% para mayor precisión.">i</button>
+    </label>
+    <input type="number" id="traslapeV" min="0" max="100" value="70">
+  </div>
+  <div>
+    <label>
+      <span class="label-text">Altura de vuelo (cm)</span>
+      <button class="info-btn" data-info="Altura de vuelo medida desde la cámara al terreno (en centímetros). Afecta la escala y el detalle de las imágenes.">i</button>
+    </label>
+    <input type="number" id="altura" min="62" max="70" value="62">
+  </div>
+</div>
+
+<!-- Fila 2 -->
+<div class="row">
+  <div>
+    <label>
+      <span class="label-text">Coordenada X1 (cm)</span>
+      <button class="info-btn" data-info="Posición inicial en el eje X del área de vuelo. Determina el límite izquierdo de la cuadricula.">i</button>
+    </label>
+    <input type="number" id="x1" step="1" value="10">
+  </div>
+  <div>
+    <label>
+      <span class="label-text">Coordenada Y1 (cm)</span>
+      <button class="info-btn" data-info="Posición inicial en el eje Y del área de vuelo. Determina el límite inferior de la cuadricula.">i</button>
+    </label>
+    <input type="number" id="y1" step="1" value="10">
+  </div>
+</div>
+
+<!-- Fila 3 -->
+<div class="row">
+  <div>
+    <label>
+      <span class="label-text">Coordenada X2 (cm)</span>
+      <button class="info-btn" data-info="Posición final en el eje X del área de vuelo. Determina el límite derecho de la cuadricula.">i</button>
+    </label>
+    <input type="number" id="x2" step="1" value="150">
+  </div>
+  <div>
+    <label>
+      <span class="label-text">Coordenada Y2 (cm)</span>
+      <button class="info-btn" data-info="Posición final en el eje Y del área de vuelo. Determina el límite superior de la cuadricula.">i</button>
+    </label>
+    <input type="number" id="y2" step="1" value="70">
+  </div>
+</div>
+</div>
+
+<div class="btn-row">
+  <button class="btn-preview" id="preview-btn" onclick="preview()"><span>Previsualizar</span></button>
+  <button class="btn-flight" id="flight-btn" onclick="flight()"><span>Realizar vuelo</span></button>
+  <button class="btn-cancel" id="cancel-btn" onclick="cancel()"><span>Cancelar vuelo</span></button>
+</div>
+
+<!-- Canvas -->
+<div>
+  <div><canvas id="flightCanvas"></canvas></div>
+</div>
+
+<div class="info-container">
+  <div class="info-panel">
+    <div class="info-row">
+      <div><strong>Ancho imagen:</strong> <span>2592 px</span></div>
+      <div><strong>Alto imagen:</strong> <span>1944 px</span></div>
+    </div>
+
+    <div class="info-row">
+      <div><strong>Distancia focal:</strong> <span>4 mm</span></div>
+      <div><strong>Sensor:</strong> <span>CMOS</span></div>
+    </div>
+    
+    <div class="info-row">
+      <div><strong>Cobertura (ancho):</strong> <span id="surfX">--</span></div>
+      <div><strong>Cobertura (alto):</strong> <span id="surfY">--</span></div>
+    </div>
+
+    <div class="info-row">
+      <div><strong>GSD (ancho):</strong> <span id="gsdX">--</span></div>
+      <div><strong>GSD (alto):</strong> <span id="gsdY">--</span></div>
+    </div>
+    
+    <div class="info-row">
+      <div><strong>Fotos por línea:</strong><span id="photos">--</span></div>
+      <div><strong>Lineas de vuelo:</strong><span id="lines">--</span></div>
+    </div>
+
+    <div class="info-row">
+      <div><strong>Total fotos:</strong><span id="totalPhotos">--</span></div>
+      <div><strong>Escala de vuelo:</strong> <span id="scale">--</span></div>
+    </div>
+    
+    <div class="info-row">
+      <div><strong>Tiempo de vuelo:</strong> <span id="time">--</span></div>
+      <div><strong>Tiempo transcurrido:</strong> <span id="distance">--</span></div>
+    </div>
+    
+    <div class="info-row">
+      <div><strong>a:</strong> <span id="coverH">--</span></div>
+      <div><strong>d:</strong> <span id="coverV">--</span></div>
+    </div>      
+
+    <div class="info-row">
+      <div>
+        <span><strong>Conexión:</strong> <span id="arduinoText"></span></span>
+      </div>
+      <span id="arduinoIndicator" class="indicator default"></span>
+    </div>
+
+  </div>
+
+  <img id="last-photo">
+
+</div>
+
+<div id="customAlert" class="modal">
+<div class="modal-content">
+  <h2 id="alertTitle">Advertencia</h2>
+  <p id="alertMessage">Mensaje de alerta</p>
+  <button id="alertOkBtn">Aceptar</button>
+</div>
+
+{% endblock %}
