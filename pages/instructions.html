@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="static/style.css">
+  <link rel="stylesheet" href="../static/style.css">
 </head>
 <body>
   <header class="navbar glass">
@@ -21,7 +21,7 @@
     </div>
 
     <nav class="nav-links" aria-label="Secciones">
-      <a href="index.html" class="nav-link" onclick="goTo('index.html'); return false;">Plan de vuelo</a>
+      <a href="../index.html" class="nav-link" onclick="goTo('../index.html'); return false;">Plan de vuelo</a>
       <a href="instructions.html" class="nav-link active" aria-current="page" onclick="goTo('instructions.html'); return false;">Instrucciones</a>
       <a href="presentation.html" class="nav-link" onclick="goTo('presentation.html'); return false;">Presentación</a>
       <a href="topography.html" class="nav-link" onclick="goTo('topography.html'); return false;">Topografía</a>
@@ -107,8 +107,8 @@
           <h2>Previsualizar y volar</h2>
           <p>Antes de iniciar el vuelo real, puedes previsualizar la trayectoria generada con los parámetros definidos. Esto te permite verificar la cobertura del área, el número estimado de fotografías y la eficiencia del recorrido. Una vez revisado, puedes ejecutar el vuelo para capturar las imágenes automáticamente.</p>
           <div class="actions">
-            <button type="button" class="btn-preview" onclick="goTo('index.html')"><span>Previsualizar</span></button>
-            <button type="button" class="btn-flight" onclick="goTo('index.html')"><span>Realizar vuelo</span></button>
+            <button type="button" class="btn-preview" onclick="goTo('../index.html')"><span>Previsualizar</span></button>
+            <button type="button" class="btn-flight" onclick="goTo('../index.html')"><span>Realizar vuelo</span></button>
             <button type="button" class="btn-cancel" tabindex="-1"><span>Cancelar vuelo</span></button>
           </div>
         </div>
@@ -121,6 +121,6 @@
     <p class="footer-meta">Fotogramesa MK II · Simulador fotogramétrico</p>
   </footer>
 
-  <script src="static/common.js"></script>
+  <script src="../static/common.js"></script>
 </body>
 </html>

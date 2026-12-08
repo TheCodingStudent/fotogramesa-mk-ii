@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="static/style.css">
+  <link rel="stylesheet" href="../static/style.css">
 </head>
 <body>
   <header class="navbar glass">
@@ -21,7 +21,7 @@
     </div>
 
     <nav class="nav-links" aria-label="Secciones">
-      <a href="index.html" class="nav-link" onclick="goTo('index.html'); return false;">Plan de vuelo</a>
+      <a href="../index.html" class="nav-link" onclick="goTo('../index.html'); return false;">Plan de vuelo</a>
       <a href="instructions.html" class="nav-link" onclick="goTo('instructions.html'); return false;">Instrucciones</a>
       <a href="presentation.html" class="nav-link" onclick="goTo('presentation.html'); return false;">Presentación</a>
       <a href="topography.html" class="nav-link" onclick="goTo('topography.html'); return false;">Topografía</a>
@@ -43,7 +43,7 @@
 
     <div class="gallery">
       <figure class="panel glass portrait hud" style="margin:0">
-        <img id="foto" src="static/images/Todos.jpg" alt="">
+        <img id="foto" src="../static/images/Todos.jpg" alt="">
       </figure>
 
       <section class="panel glass bio">
@@ -63,10 +63,10 @@
 
   <script>
   const fotos = [
-      { nombre: "Topografía por siempre", frase: "Naturam Subiecit Aliis", src: "static/images/Todos.jpg", desc: '"El topógrafo es el poeta que describe matemáticamente lo que la superficie no puede decir por si misma."' },
-      { nombre: "Rafa", frase: '"Del suelo se aprende a tocar el cielo porque caer enseña lo que el éxito olvida"', src: "static/images/Rafa.jpg", desc: "Gracias por ser ese compañero incansable que siempre está listo para dar el siguiente paso, sin importar cuán alto haya que elevar el ki. Tu energía, tu determinación y tu forma de enfrentar los retos me recuerdan a un verdadero guerrero Z: fuerte, leal y siempre dispuesto a ayudar a los demás a superar sus límites. Gracias por ser parte de esta aventura, por cada risa y cada momento compartido. Si esto fuera un entrenamiento en la Cámara del Tiempo, sin duda saldríamos ambos más fuertes. ¡Eres todo un Super Saiyajin!" },
-      { nombre: "Fernanda", frase: '"Eres grande que nadie te diga lo contrario"', src: "static/images/Fernanda.jpg", desc: "Gracias por ser única en tu estilo, por esas palabras que a veces no tienen sentido pero siempre nos hacen reír, y por esa forma de bailar como si el mundo entero fuera tu escenario. Incluso con tu cara de dormida, logras llenar cualquier lugar de energía y alegría. Gracias por cada momento compartido, por tu espontaneidad y por demostrar que se puede ser increíblemente divertida sin seguir ninguna regla. Eres simplemente insustituible."},
-      { nombre: "Diana", frase: "", src: "static/images/Diana.jpg", desc: "Gracias por brindarme una perspectiva madura de la vida y por siempre inspirarme a salir de mi zona de confort. Contigo, el café sabe más rico y el tiempo se pasa volando.\n\nAdmiro tu claridad para saber lo que quieres y la determinación con la que vas tras ello. Eres inteligente, independiente y fuerte, y detrás de esas grandes características me veo reflejado.\n\nEres, en muchos sentidos, todo lo que una persona debería ser: curiosa, profunda, sensible, capaz de ver el mundo con los ojos de quien no se conforma.\n\nGracias por ser ese pilar del amor y la fuerza." }
+      { nombre: "Topografía por siempre", frase: "Naturam Subiecit Aliis", src: "../static/images/Todos.jpg", desc: '"El topógrafo es el poeta que describe matemáticamente lo que la superficie no puede decir por si misma."' },
+      { nombre: "Rafa", frase: '"Del suelo se aprende a tocar el cielo porque caer enseña lo que el éxito olvida"', src: "../static/images/Rafa.jpg", desc: "Gracias por ser ese compañero incansable que siempre está listo para dar el siguiente paso, sin importar cuán alto haya que elevar el ki. Tu energía, tu determinación y tu forma de enfrentar los retos me recuerdan a un verdadero guerrero Z: fuerte, leal y siempre dispuesto a ayudar a los demás a superar sus límites. Gracias por ser parte de esta aventura, por cada risa y cada momento compartido. Si esto fuera un entrenamiento en la Cámara del Tiempo, sin duda saldríamos ambos más fuertes. ¡Eres todo un Super Saiyajin!" },
+      { nombre: "Fernanda", frase: '"Eres grande que nadie te diga lo contrario"', src: "../static/images/Fernanda.jpg", desc: "Gracias por ser única en tu estilo, por esas palabras que a veces no tienen sentido pero siempre nos hacen reír, y por esa forma de bailar como si el mundo entero fuera tu escenario. Incluso con tu cara de dormida, logras llenar cualquier lugar de energía y alegría. Gracias por cada momento compartido, por tu espontaneidad y por demostrar que se puede ser increíblemente divertida sin seguir ninguna regla. Eres simplemente insustituible."},
+      { nombre: "Diana", frase: "", src: "../static/images/Diana.jpg", desc: "Gracias por brindarme una perspectiva madura de la vida y por siempre inspirarme a salir de mi zona de confort. Contigo, el café sabe más rico y el tiempo se pasa volando.\n\nAdmiro tu claridad para saber lo que quieres y la determinación con la que vas tras ello. Eres inteligente, independiente y fuerte, y detrás de esas grandes características me veo reflejado.\n\nEres, en muchos sentidos, todo lo que una persona debería ser: curiosa, profunda, sensible, capaz de ver el mundo con los ojos de quien no se conforma.\n\nGracias por ser ese pilar del amor y la fuerza." }
   ];
 
   let index = 0;
@@ -109,6 +109,6 @@
     <p class="footer-meta">Fotogramesa MK II · Simulador fotogramétrico</p>
   </footer>
 
-  <script src="static/common.js"></script>
+  <script src="../static/common.js"></script>
 </body>
 </html>

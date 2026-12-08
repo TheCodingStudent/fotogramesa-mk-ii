@@ -787,7 +787,7 @@ function main() {
 
   if (Math.random() > 0.95) {
     document.getElementById("fotogramesa-title").innerHTML = `
-      FITOGRAMESA <a href="#" class="mk" onclick="goTo('thanks.html'); return false;">MK II</a>
+      FITOGRAMESA <a href="#" class="mk" onclick="goTo('pages/thanks.html'); return false;">MK II</a>
     `;
   }
 

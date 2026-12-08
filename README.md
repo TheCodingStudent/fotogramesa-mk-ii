@@ -19,7 +19,7 @@ hay cámara o se niega el permiso, se generan fotos simuladas.
 | Archivo | Contenido |
 |---|---|
 | `index.html` | Plan de vuelo y simulación |
-| `instructions.html`, `presentation.html`, `partners.html`, `topography.html`, `darlenne.html`, `thanks.html` | Páginas informativas |
+| `pages/` | Páginas informativas: instrucciones, presentación, compañeros, topografía y cartas |
 | `static/config.js` | Parámetros de cámara, mesa, motores y límites |
 | `static/common.js` | Navegación y alertas compartidas |
 | `static/script.js` | Cálculo del plan de vuelo, dibujo en canvas y simulación |
